@@ -10,9 +10,13 @@ import { DEFAULT_BLEND, projectFaceTexture, type BlendSettings } from '@core/tex
 import { buildGlb, toMeters, type GltfMaterialInput, type GltfPrimitiveInput } from '@core/gltf';
 import { buildSkeleton, buildSkinWeights, findBone } from '@core/rig';
 import { computeVertexNormals } from '@core/basemesh';
-import { loadImage, loadResources, loadRig, type Resources } from './assets';
+import { loadImage, loadOutfitProxy, loadOutfitTexture, loadResources, loadRig, type OutfitAsset, type Resources } from './assets';
+import type { ProxyMesh } from '@core/proxy';
+import { countMasked, deleteMask } from '@core/outfit';
+import { isNeutral, recolorImage } from '@core/recolor';
 import { Viewer } from './viewer';
 import { buildSliderPanel } from './ui/sliders';
+import { buildOutfitPanel, outfitReport, type OutfitPanel } from './ui/outfit';
 import { PhotoSlot } from './ui/photo';
 import { detectFrontalLandmarks } from './detect';
 
@@ -20,12 +24,16 @@ const $ = <T extends HTMLElement>(sel: string): T => { const el = document.query
 const status = (msg: string): void => { $('#status').textContent = msg; };
 const report = (sel: string, msg: string, cls: '' | 'ok' | 'err' = ''): void => { const el = $(sel); el.textContent = msg; el.className = 'report ' + cls; };
 
+/** Élément de tenue chargé dans la vue : maillage, texture de base (matière courante) et texture recolorée. */
+interface OutfitView { id: string; asset: OutfitAsset; proxy: ProxyMesh; materialId: string | null | undefined; baseTexture: HTMLImageElement | HTMLCanvasElement | null }
+
 interface App {
   res: Resources; human: Human; viewer: Viewer; fitter: FaceFitter;
   skinImage: HTMLImageElement | null; skinCanvas: HTMLCanvasElement | null; // peau d'origine / avec visage projeté
   front: PhotoSlot; profile: PhotoSlot;
   lastFit: FitResult | null; beforeFit: Map<string, number> | null;
   frontalT: Similarity2D | null; profileT: Similarity2D | null;
+  outfitViews: Map<string, OutfitView>; outfitQueue: Promise<void>; outfitPanel: OutfitPanel | null;
 }
 
 async function boot(): Promise<void> {
@@ -37,15 +45,21 @@ async function boot(): Promise<void> {
   const profileLabels = res.mesh.meta.landmarks.profile.map((p) => p.label);
   const app: App = {
     res, human, viewer, fitter, skinImage: null, skinCanvas: null, lastFit: null, beforeFit: null, frontalT: null, profileT: null,
+    outfitViews: new Map(), outfitQueue: Promise.resolve(), outfitPanel: null,
     front: new PhotoSlot($('#canvas-front'), $('#slot-front'), { kind: 'frontal', onChange: () => onLandmarksChanged(app), onImage: () => onPhotosChanged(app) }),
     profile: new PhotoSlot($('#canvas-profile'), $('#slot-profile'), { kind: 'profile', labels: profileLabels, onChange: () => onLandmarksChanged(app), onImage: () => onPhotosChanged(app) })
   };
   // pour les tests de bout en bout (Playwright) : accès à l'état et à l'export sans boîte de dialogue
-  (window as unknown as { p3d: App & { core: { computeVertexNormals: typeof computeVertexNormals }; detect: typeof detectFrontalLandmarks; estimateFaceBox: typeof estimateFaceBox; exportGlb: (o: { rig: string; texSize: number; proxies: boolean }) => Promise<Uint8Array>; refresh: () => void } }).p3d = Object.assign(app, { core: { computeVertexNormals }, detect: detectFrontalLandmarks, estimateFaceBox, exportGlb: (o: { rig: string; texSize: number; proxies: boolean }) => buildExport(app, o), refresh: () => { viewer.update(human.update()); updateModelOverlays(app); } });
+  (window as unknown as { p3d: App & { core: { computeVertexNormals: typeof computeVertexNormals }; detect: typeof detectFrontalLandmarks; estimateFaceBox: typeof estimateFaceBox; exportGlb: (o: ExportOptions) => Promise<Uint8Array>; refresh: () => void; outfitReady: () => Promise<void> } }).p3d = Object.assign(app, { core: { computeVertexNormals }, detect: detectFrontalLandmarks, estimateFaceBox, exportGlb: (o: ExportOptions) => buildExport(app, o), refresh: () => { viewer.update(human.update()); updateModelOverlays(app); }, outfitReady: () => app.outfitQueue });
 
   // --- apparence
   const skinSel = $<HTMLSelectElement>('#sel-skin');
-  for (const s of res.assets.skins) { const o = document.createElement('option'); o.value = s.id; o.textContent = `${{ young: 'Jeune', middleage: 'Âge moyen', old: 'Âgé' }[s.age] ?? s.age} · ${{ caucasian: 'européen', asian: 'asiatique', african: 'africain' }[s.origin] ?? s.origin} · ${s.sex === 'male' ? 'homme' : 'femme'}`; skinSel.appendChild(o); }
+  for (const s of res.assets.skins) {
+    const o = document.createElement('option'); o.value = s.id;
+    o.textContent = s.label ?? `${{ young: 'Jeune', middleage: 'Âge moyen', old: 'Âgé' }[s.age ?? ''] ?? s.age} · ${{ caucasian: 'européen', asian: 'asiatique', african: 'africain' }[s.origin ?? ''] ?? s.origin} · ${s.sex === 'male' ? 'homme' : 'femme'}`;
+    if (s.author && s.author !== 'MakeHuman') o.title = 'Auteur : ' + s.author;
+    skinSel.appendChild(o);
+  }
   const eyeSel = $<HTMLSelectElement>('#sel-eyes');
   const eyeNames: Record<string, string> = { brown: 'Marron', brownlight: 'Noisette', blue: 'Bleu', deepblue: 'Bleu profond', bluegreen: 'Bleu-vert', green: 'Vert', grey: 'Gris', ice: 'Gris clair' };
   for (const id of Object.keys(res.assets.eyeMaterials)) { const o = document.createElement('option'); o.value = id; o.textContent = eyeNames[id] ?? id; eyeSel.appendChild(o); }
@@ -68,6 +82,12 @@ async function boot(): Promise<void> {
   eyeSel.addEventListener('change', () => { human.appearance.eyes = eyeSel.value; void applyAppearance(); });
   browSel.addEventListener('change', () => { human.appearance.eyebrows = browSel.value; void applyAppearance(); });
   lashSel.addEventListener('change', () => { human.appearance.eyelashes = lashSel.value; void applyAppearance(); });
+
+  // --- tenue
+  app.outfitPanel = buildOutfitPanel($('#outfit'), [...res.assets.clothes, ...res.assets.hair], human, {
+    onChange: () => { applyOutfit(app); },
+    onRecolor: (id, live) => applyRecolor(app, id, live)
+  });
 
   // --- curseurs
   let pending = false;
@@ -130,7 +150,7 @@ async function boot(): Promise<void> {
     const input = document.createElement('input'); input.type = 'file'; input.accept = '.json';
     input.addEventListener('change', async () => {
       const f = input.files?.[0]; if (!f) return;
-      try { const d = JSON.parse(await f.text()); human.load(d.human ?? d); panel.refresh(); await applyAppearance(); refreshModel(); status('Ouvert : ' + f.name); } catch (e) { status('Fichier illisible : ' + (e as Error).message); }
+      try { const d = JSON.parse(await f.text()); human.load(d.human ?? d); panel.refresh(); app.outfitPanel?.refresh(); await applyAppearance(); applyOutfit(app); await app.outfitQueue; refreshModel(); status('Ouvert : ' + f.name); } catch (e) { status('Fichier illisible : ' + (e as Error).message); }
     });
     input.click();
   });
@@ -143,6 +163,69 @@ async function boot(): Promise<void> {
   $('#height-readout').textContent = human.heightMeters().toFixed(2) + ' m';
   status(`Prêt · ${res.targets.targets.length} cibles · ${res.mesh.vertexCount} sommets · ${((performance.now() - t0) / 1000).toFixed(1)} s`);
   onPhotosChanged(app);
+}
+
+// ------------------------------------------------------------------ tenue
+/** Met la vue 3D en accord avec human.outfit (chargements sérialisés : les clics rapides s'enchaînent sans se croiser). */
+function applyOutfit(app: App): void {
+  app.outfitQueue = app.outfitQueue.then(() => syncOutfit(app)).catch((e) => { report('#outfit-report', 'Tenue : ' + (e as Error).message, 'err'); console.error(e); });
+}
+
+async function syncOutfit(app: App): Promise<void> {
+  const { res, human, viewer } = app;
+  const want = human.outfit.items;
+  for (const id of [...app.outfitViews.keys()]) if (!want.some((i) => i.id === id)) { viewer.removeProxy('outfit:' + id); app.outfitViews.delete(id); }
+  for (const item of want) {
+    const asset = res.outfitAssets.get(item.id);
+    if (!asset) { human.outfit = { items: human.outfit.items.filter((i) => i.id !== item.id) }; continue; }
+    let ov = app.outfitViews.get(item.id);
+    if (!ov) {
+      const proxy = await loadOutfitProxy(res, item.id);
+      ov = { id: item.id, asset, proxy, materialId: undefined, baseTexture: null };
+      app.outfitViews.set(item.id, ov);
+      const hair = asset.category === 'hair';
+      viewer.addProxy('outfit:' + item.id, proxy, null, { alpha: asset.alpha, doubleSide: hair || !proxy.meta.material.backfaceCull, skinned: true, zDepth: asset.zDepth, cutout: hair, roughness: hair ? 0.55 : 0.75 });
+    }
+    const matId = item.material ?? null;
+    if (ov.materialId !== matId) {
+      ov.materialId = matId;
+      ov.baseTexture = await loadOutfitTexture(asset, matId);
+      applyRecolor(app, item.id, false);
+    }
+  }
+  const mask = deleteMask(want.map((i) => app.outfitViews.get(i.id)?.proxy.deleteVerts ?? []), res.mesh.vertexCount);
+  const masked = countMasked(mask);
+  viewer.setBodyMask(masked ? mask : null);
+  viewer.update(human.update());
+  app.outfitPanel?.refresh();
+  report('#outfit-report', outfitReport(want.length, masked, (viewer.renderMesh.triangles.length - viewer.bodyIndices.length) / 3));
+}
+
+const recolorPending = new Map<string, boolean>();
+/** Recolore la texture d'un élément porté ; en direct (glisser), sur une version réduite, une fois par image. */
+function applyRecolor(app: App, id: string, live: boolean): void {
+  const ov = app.outfitViews.get(id);
+  if (!ov || !ov.baseTexture) return;
+  const item = app.human.outfit.items.find((i) => i.id === id);
+  const color = item?.color;
+  if (!color || (isNeutral(color) && color.zone === 'all')) { app.viewer.setProxyTexture('outfit:' + id, ov.baseTexture); recolorPending.delete(id); return; }
+  if (recolorPending.get(id)) { recolorPending.set(id, live); return; }
+  recolorPending.set(id, live);
+  requestAnimationFrame(() => {
+    const wasLive = recolorPending.get(id) ?? live;
+    recolorPending.delete(id);
+    const base = ov.baseTexture!;
+    const w = base instanceof HTMLImageElement ? base.naturalWidth : base.width;
+    const h = base instanceof HTMLImageElement ? base.naturalHeight : base.height;
+    const scale = wasLive ? Math.min(1, 384 / Math.max(w, h)) : 1;
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * scale)); c.height = Math.max(1, Math.round(h * scale));
+    const ctx = c.getContext('2d', { willReadFrequently: true })!;
+    ctx.drawImage(base, 0, 0, c.width, c.height);
+    const d = ctx.getImageData(0, 0, c.width, c.height);
+    recolorImage(d.data, color);
+    ctx.putImageData(d, 0, 0);
+    app.viewer.setProxyTexture('outfit:' + id, c);
+  });
 }
 
 // ------------------------------------------------------------------ photos → repères
@@ -305,7 +388,14 @@ async function canvasBytes(src: CanvasImageSource, w: number, h: number, type: '
   return new Uint8Array(await blob.arrayBuffer());
 }
 
-export async function buildExport(app: App, opts: { rig: string; texSize: number; proxies: boolean }): Promise<Uint8Array> {
+export interface ExportOptions { rig: string; texSize: number; proxies: boolean; outfit?: boolean }
+
+function imageSize(src: CanvasImageSource): [number, number] {
+  if (src instanceof HTMLImageElement) return [src.naturalWidth || 512, src.naturalHeight || 512];
+  const c = src as HTMLCanvasElement; return [c.width || 512, c.height || 512];
+}
+
+export async function buildExport(app: App, opts: ExportOptions): Promise<Uint8Array> {
   const { res, human, viewer } = app;
   const pos = human.update();
   const rigDef = await loadRig(opts.rig);
@@ -327,31 +417,39 @@ export async function buildExport(app: App, opts: { rig: string; texSize: number
   }
   const skinSrc = app.skinCanvas ?? app.skinImage;
   const materials: GltfMaterialInput[] = [{ name: 'Peau', roughness: 0.6, texture: skinSrc ? { data: await canvasBytes(skinSrc, opts.texSize, opts.texSize, 'image/jpeg'), mimeType: 'image/jpeg', name: 'peau.jpg' } : undefined }];
-  const skinned: GltfPrimitiveInput[] = [{ name: 'Corps', positions, normals, uv, indices: rm.triangles, joints, weights, material: 0 }];
+  const skinned: GltfPrimitiveInput[] = [{ name: 'Corps', positions, normals, uv, indices: viewer.bodyIndices, joints, weights, material: 0 }];
   const attached: { primitive: GltfPrimitiveInput; bone: number }[] = [];
-  if (opts.proxies) {
-    const head = findBone(bones, 'head');
-    for (const pv of viewer.proxies.values()) {
-      const mat = pv.mesh.material as import('three').MeshStandardMaterial;
-      const img = mat.map?.image as HTMLImageElement | undefined;
-      const alpha = mat.transparent;
-      materials.push({ name: pv.id, roughness: 0.4, alphaMode: alpha ? 'BLEND' : 'OPAQUE', doubleSided: alpha, baseColor: [mat.color.r, mat.color.g, mat.color.b, 1], texture: img ? { data: await canvasBytes(img, img.naturalWidth || 512, img.naturalHeight || 512, 'image/png'), mimeType: 'image/png', name: pv.id + '.png' } : undefined });
-      const m = pv.positions.length / 3;
-      const p = new Float32Array(m * 3);
-      for (let i = 0; i < m; i++) { p[i * 3] = pv.positions[i * 3] * 0.1; p[i * 3 + 1] = (pv.positions[i * 3 + 1] - groundY) * 0.1; p[i * 3 + 2] = pv.positions[i * 3 + 2] * 0.1; }
-      const puv = new Float32Array(pv.proxy.triUv.length);
-      for (let i = 0; i < puv.length; i += 2) { puv[i] = pv.proxy.triUv[i]; puv[i + 1] = 1 - pv.proxy.triUv[i + 1]; }
-      attached.push({ primitive: { name: pv.id, positions: p, normals: new Float32Array(pv.normals), uv: puv, indices: Uint32Array.from({ length: m }, (_, i) => i), material: materials.length - 1 }, bone: head >= 0 ? head : 0 });
-    }
+  const skinnedNodes: GltfPrimitiveInput[] = [];
+  const head = findBone(bones, 'head');
+  for (const pv of viewer.proxies.values()) {
+    if (pv.skinned ? !(opts.outfit ?? true) : !opts.proxies) continue;
+    const mat = pv.mesh.material as import('three').MeshStandardMaterial;
+    const img = mat.map?.image as CanvasImageSource | undefined;
+    const alpha = mat.transparent || mat.alphaTest > 0;
+    const cutout = mat.alphaTest > 0 && !mat.transparent;
+    const label = pv.skinned ? (app.outfitViews.get(pv.id.replace(/^outfit:/, ''))?.asset.label ?? pv.id) : pv.id;
+    const [tw, th] = img ? imageSize(img) : [0, 0];
+    materials.push({ name: label, roughness: mat.roughness, alphaMode: alpha ? (cutout ? 'MASK' : 'BLEND') : 'OPAQUE', doubleSided: mat.side !== 0, baseColor: [mat.color.r, mat.color.g, mat.color.b, 1], texture: img ? { data: await canvasBytes(img, tw, th, alpha ? 'image/png' : 'image/jpeg'), mimeType: alpha ? 'image/png' : 'image/jpeg', name: label + (alpha ? '.png' : '.jpg') } : undefined });
+    const m = pv.positions.length / 3;
+    const p = new Float32Array(m * 3);
+    for (let i = 0; i < m; i++) { p[i * 3] = pv.positions[i * 3] * 0.1; p[i * 3 + 1] = (pv.positions[i * 3 + 1] - groundY) * 0.1; p[i * 3 + 2] = pv.positions[i * 3 + 2] * 0.1; }
+    const puv = new Float32Array(pv.proxy.triUv.length);
+    for (let i = 0; i < puv.length; i += 2) { puv[i] = pv.proxy.triUv[i]; puv[i + 1] = 1 - pv.proxy.triUv[i + 1]; }
+    const primitive: GltfPrimitiveInput = { name: label, positions: p, normals: new Float32Array(pv.normals), uv: puv, indices: Uint32Array.from({ length: m }, (_, i) => i), material: materials.length - 1 };
+    if (pv.skinned) {
+      // vêtements, cheveux : poids de peau hérités du corps (sommet de référence le plus fort), par coin
+      const cs = pv.proxy.cornerSkin(pv.proxy.skinWeights(skin));
+      skinnedNodes.push({ ...primitive, joints: cs.joints, weights: cs.weights });
+    } else attached.push({ primitive, bone: head >= 0 ? head : 0 });
   }
-  return buildGlb({ name: 'Persona 3D', bones, groundY, skinned, attached, materials, generator: 'Persona 3D 0.1 (MakeHuman CC0)' });
+  return buildGlb({ name: 'Persona 3D', bones, groundY, skinned, skinnedNodes, attached, materials, generator: 'Persona 3D 0.2 (MakeHuman CC0)' });
 }
 
 async function exportGlb(app: App): Promise<void> {
   const t0 = performance.now();
   report('#export-report', 'Construction du fichier…');
   try {
-    const glb = await buildExport(app, { rig: $<HTMLSelectElement>('#sel-rig').value, texSize: +$<HTMLSelectElement>('#sel-texsize').value, proxies: $<HTMLInputElement>('#exp-eyes').checked });
+    const glb = await buildExport(app, { rig: $<HTMLSelectElement>('#sel-rig').value, texSize: +$<HTMLSelectElement>('#sel-texsize').value, proxies: $<HTMLInputElement>('#exp-eyes').checked, outfit: $<HTMLInputElement>('#exp-outfit').checked });
     const p = await window.persona3d.saveFile('personnage.glb', [{ name: 'glTF binaire', extensions: ['glb'] }], glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength) as ArrayBuffer);
     report('#export-report', p ? `Exporté : ${p}\n${(glb.byteLength / 1e6).toFixed(1)} Mo · ${((performance.now() - t0) / 1000).toFixed(1)} s` : 'Export annulé.', p ? 'ok' : '');
   } catch (e) { report('#export-report', 'Export impossible : ' + (e as Error).message, 'err'); }

@@ -1,12 +1,15 @@
-// Vue 3D Three.js : corps morphé, yeux/sourcils/cils, lumière neutre, orbite à la souris, résolution adaptative.
+// Vue 3D Three.js : corps morphé (faces masquées sous les vêtements), yeux/sourcils/cils, tenue et cheveux,
+// lumière neutre, orbite à la souris, résolution adaptative.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { BaseMesh, computeVertexNormals, gatherPositions, type RenderMesh } from '@core/basemesh';
 import type { ProxyMesh } from '@core/proxy';
+import { visibleTriangles } from '@core/outfit';
 
 const MH_SCALE = 0.1; // dm → m
 
-export interface ProxyView { id: string; proxy: ProxyMesh; mesh: THREE.Mesh; positions: Float32Array; normals: Float32Array }
+export interface ProxyView { id: string; proxy: ProxyMesh; mesh: THREE.Mesh; positions: Float32Array; normals: Float32Array; skinned: boolean; zDepth: number }
+export interface ProxyOptions { alpha: boolean; doubleSide: boolean; color?: number; skinned?: boolean; zDepth?: number; roughness?: number; cutout?: boolean }
 
 export class Viewer {
   readonly renderer: THREE.WebGLRenderer;
@@ -24,6 +27,7 @@ export class Viewer {
   private readonly normals: Float32Array;
   private readonly renderNormals: Float32Array;
   private groundY = 0;
+  private bodyMask: Uint8Array | null = null;
   private frames = 0; private lastFps = performance.now(); fps = 0;
   autoTurn = false;
   private followHead = false;             // cadrage « Visage » : la caméra suit la tête quand le corps change
@@ -100,6 +104,14 @@ export class Viewer {
     this.bodyMaterial.needsUpdate = true;
   }
 
+  /** Masque des sommets du corps couverts par la tenue : les faces concernées ne sont plus dessinées. */
+  setBodyMask(mask: Uint8Array | null): void {
+    this.bodyMask = mask;
+    const idx = visibleTriangles(this.renderMesh, this.mesh.quads, mask);
+    this.body.geometry.setIndex(new THREE.BufferAttribute(idx, 1));
+  }
+  get bodyIndices(): Uint32Array { return visibleTriangles(this.renderMesh, this.mesh.quads, this.bodyMask); }
+
   /** Met à jour le corps et les proxys à partir des positions morphées (repère MH). */
   update(positions: Float32Array): void {
     const [, gy] = this.mesh.jointCubeCenter('joint-ground', positions);
@@ -130,7 +142,7 @@ export class Viewer {
   get normalsPerVertex(): Float32Array { return this.normals; }
   get ground(): number { return this.groundY; }
 
-  addProxy(id: string, proxy: ProxyMesh, texture: HTMLImageElement | null, opts: { alpha: boolean; doubleSide: boolean; color?: number }): ProxyView {
+  addProxy(id: string, proxy: ProxyMesh, texture: CanvasImageSource | null, opts: ProxyOptions): ProxyView {
     this.removeProxy(id);
     const n = proxy.triangles.length; // non indexé : un sommet par coin
     const positions = new Float32Array(n * 3);
@@ -139,13 +151,32 @@ export class Viewer {
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(proxy.triUv, 2));
-    const mat = new THREE.MeshStandardMaterial({ color: opts.color ?? 0xffffff, roughness: 0.4, metalness: 0, transparent: opts.alpha, alphaTest: opts.alpha ? 0.2 : 0, side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide, depthWrite: !opts.alpha });
-    if (texture) { const tex = new THREE.Texture(texture); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true; mat.map = tex; }
-    const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = opts.alpha ? 2 : 1;
+    // découpe (cheveux, lunettes) : test d'alpha + alpha-to-coverage (anticrénelage MSAA), sans tri de transparence
+    const cutout = opts.alpha && opts.cutout;
+    const mat = new THREE.MeshStandardMaterial({
+      color: opts.color ?? 0xffffff, roughness: opts.roughness ?? 0.4, metalness: 0,
+      transparent: opts.alpha && !cutout, alphaTest: opts.alpha ? (cutout ? 0.45 : 0.2) : 0, alphaToCoverage: !!cutout,
+      side: opts.doubleSide ? THREE.DoubleSide : THREE.FrontSide, depthWrite: !opts.alpha || !!cutout
+    });
+    const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false;
+    const zDepth = opts.zDepth ?? 50;
+    mesh.renderOrder = 1 + zDepth + (opts.alpha && !cutout ? 100 : 0); // profondeur MakeHuman, transparents en dernier
     this.root.add(mesh);
-    const pv: ProxyView = { id, proxy, mesh, positions, normals };
+    const pv: ProxyView = { id, proxy, mesh, positions, normals, skinned: !!opts.skinned, zDepth };
     this.proxies.set(id, pv);
+    this.setProxyTexture(id, texture);
     return pv;
+  }
+
+  /** Remplace la texture d'un proxy (recoloration, matière alternative). */
+  setProxyTexture(id: string, image: CanvasImageSource | null): void {
+    const pv = this.proxies.get(id);
+    if (!pv) return;
+    const mat = pv.mesh.material as THREE.MeshStandardMaterial;
+    if (mat.map) mat.map.dispose();
+    if (image) { const tex = new THREE.Texture(image as HTMLImageElement); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.needsUpdate = true; mat.map = tex; }
+    else mat.map = null;
+    mat.needsUpdate = true;
   }
 
   removeProxy(id: string): void {
@@ -156,25 +187,7 @@ export class Viewer {
   }
 
   private updateProxy(pv: ProxyView, body: Float32Array): void {
-    const fitted = pv.proxy.fit(body);
-    const tri = pv.proxy.triangles;
-    const p = pv.positions; const nrm = pv.normals;
-    // normales lissées par sommet du proxy
-    const vn = new Float32Array(pv.proxy.vertexCount * 3);
-    for (let t = 0; t < tri.length; t += 3) {
-      const a = tri[t]; const b = tri[t + 1]; const c = tri[t + 2];
-      const ax = fitted[a * 3]; const ay = fitted[a * 3 + 1]; const az = fitted[a * 3 + 2];
-      const ux = fitted[b * 3] - ax; const uy = fitted[b * 3 + 1] - ay; const uz = fitted[b * 3 + 2] - az;
-      const vx = fitted[c * 3] - ax; const vy = fitted[c * 3 + 1] - ay; const vz = fitted[c * 3 + 2] - az;
-      const nx = uy * vz - uz * vy; const ny = uz * vx - ux * vz; const nz = ux * vy - uy * vx;
-      for (const v of [a, b, c]) { vn[v * 3] += nx; vn[v * 3 + 1] += ny; vn[v * 3 + 2] += nz; }
-    }
-    for (let t = 0; t < tri.length; t++) {
-      const v = tri[t];
-      p[t * 3] = fitted[v * 3]; p[t * 3 + 1] = fitted[v * 3 + 1]; p[t * 3 + 2] = fitted[v * 3 + 2];
-      const l = Math.hypot(vn[v * 3], vn[v * 3 + 1], vn[v * 3 + 2]) || 1;
-      nrm[t * 3] = vn[v * 3] / l; nrm[t * 3 + 1] = vn[v * 3 + 1] / l; nrm[t * 3 + 2] = vn[v * 3 + 2] / l;
-    }
+    pv.proxy.cornerGeometry(pv.proxy.fit(body), pv.positions, pv.normals);
     (pv.mesh.geometry.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
     (pv.mesh.geometry.getAttribute('normal') as THREE.BufferAttribute).needsUpdate = true;
   }
@@ -205,6 +218,12 @@ export class Viewer {
     const dt = now - t0;
     if (dt > 14) { if (++this.slowFrames > 20 && this.pixelRatio > 1) { this.pixelRatio = Math.max(1, this.pixelRatio - 0.25); this.renderer.setPixelRatio(this.pixelRatio); this.slowFrames = 0; } }
     else if (dt < 6 && this.pixelRatio < Math.min(2, window.devicePixelRatio)) { if (--this.slowFrames < -120) { this.pixelRatio = Math.min(2, this.pixelRatio + 0.25); this.renderer.setPixelRatio(this.pixelRatio); this.slowFrames = 0; } }
+  }
+
+  /** Type de la source de texture d'un proxy ('IMG', 'CANVAS' après recoloration) — pour les tests. */
+  proxyTextureKind(id: string): string | null {
+    const img = (this.proxies.get(id)?.mesh.material as THREE.MeshStandardMaterial | undefined)?.map?.image as { tagName?: string } | undefined;
+    return img?.tagName ?? null;
   }
 
   /** Capture de la vue courante (PNG, data URL). */

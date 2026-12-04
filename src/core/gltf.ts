@@ -30,7 +30,8 @@ export interface GltfSceneInput {
   name: string;
   bones: Bone[];                       // positions en repère MakeHuman (dm) ; converties ici
   groundY: number;                     // y (dm) du sol en repère MakeHuman
-  skinned: GltfPrimitiveInput[];       // primitives liées au squelette
+  skinned: GltfPrimitiveInput[];       // primitives du corps liées au squelette (un seul maillage « Corps »)
+  skinnedNodes?: GltfPrimitiveInput[]; // vêtements, cheveux : un nœud par élément, lié au même squelette
   attached: { primitive: GltfPrimitiveInput; bone: number }[]; // proxys rigides sous un os
   materials: GltfMaterialInput[];
   generator?: string;
@@ -151,6 +152,12 @@ export function buildGlb(input: GltfSceneInput): Uint8Array {
     sceneNodes[0].nodes.push(json.nodes.length - 1);
   }
   for (const r of rootBones) sceneNodes[0].nodes.push(r);
+  // --- vêtements et cheveux : nœuds séparés, même squelette (sélectionnables un par un dans Blender)
+  for (const p of input.skinnedNodes ?? []) {
+    json.meshes.push({ name: p.name, primitives: [addPrimitive(p)] });
+    json.nodes.push({ name: p.name, mesh: json.meshes.length - 1, skin: 0 });
+    sceneNodes[0].nodes.push(json.nodes.length - 1);
+  }
   // --- proxys attachés à un os (positions relatives à l'os)
   for (const { primitive, bone } of input.attached) {
     const p = bonePos[bone];

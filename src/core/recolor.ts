@@ -100,10 +100,10 @@ export function hueMask(rgba: Uint8ClampedArray | Uint8Array, refHue: number, to
  * Applique la recoloration à un tableau RGBA (modifié sur place et renvoyé). `mask` (0..255 par pixel) limite l'effet ;
  * l'alpha n'est jamais modifié. Luminosité : interpolation vers le noir ou le blanc ; saturation : facteur 1 + s.
  */
-export function recolorPixels(rgba: Uint8ClampedArray | Uint8Array, r: Recolor, mask?: Uint8Array | null): typeof rgba {
+export function recolorPixels<T extends Uint8ClampedArray | Uint8Array>(rgba: T, r: Recolor, mask?: Uint8Array | null): T {
   if (isNeutral(r)) return rgba;
   const n = rgba.length / 4;
-  const satFactor = r.saturation >= 0 ? 1 + r.saturation : 1 + r.saturation; // −1..1 → 0..2
+  const satFactor = 1 + r.saturation; // −1..1 → 0..2
   for (let i = 0; i < n; i++) {
     const o = i * 4;
     const m = mask ? mask[i] / 255 : 1;

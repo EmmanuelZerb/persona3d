@@ -40,6 +40,11 @@
         <div class="row"><label for="sel-brows">Sourcils</label><select id="sel-brows"></select></div>
         <div class="row"><label for="sel-lashes">Cils</label><select id="sel-lashes"></select></div>
       </section>
+      <section class="panel" id="panel-outfit">
+        <h2>Tenue</h2>
+        <p class="hint">Clique sur une vignette pour habiller le personnage (plusieurs vêtements, une coiffure, une paire de chaussures, un chapeau, des lunettes). Chaque élément porté se recolore en direct.</p>
+        <div id="outfit"></div>
+      </section>
       <section class="panel" id="panel-photos">
         <h2>Visage à partir de photos</h2>
         <p class="hint">Les photos restent sur cette machine : aucun réseau, aucune IA, rien n’est enregistré sur la personne. Glisse une photo de face et une de profil, vérifie les repères (tu peux les déplacer), puis « Ajuster ».</p>
@@ -82,13 +87,13 @@
         <h2>Export</h2>
         <div class="row"><label for="sel-rig">Squelette</label><select id="sel-rig"><option value="game_engine">Jeu (53 os, type Unreal/Unity/Mixamo)</option><option value="default_no_toes">MakeHuman complet (163 os, visage)</option></select></div>
         <div class="row"><label for="sel-texsize">Texture</label><select id="sel-texsize"><option value="2048">2048 px</option><option value="1024">1024 px</option><option value="4096">4096 px</option></select></div>
-        <div class="row"><label class="small-label"><input type="checkbox" id="exp-eyes" checked /> Yeux, sourcils et cils</label></div>
+        <div class="row"><label class="small-label"><input type="checkbox" id="exp-eyes" checked /> Yeux, sourcils et cils</label><label class="small-label"><input type="checkbox" id="exp-outfit" checked /> Tenue et cheveux (skinnés)</label></div>
         <div class="row"><button id="btn-export">Exporter en .glb</button></div>
         <div id="export-report" class="report">Fichier glTF binaire, mètres, Y en haut, regard vers +Z. S’ouvre dans Blender, Unity, Three.js, Mixamo.</div>
       </section>
       <section class="panel" id="panel-about">
         <h2>À propos</h2>
-        <p class="hint">Corps, cibles, squelettes et peaux : MakeHuman (CC0). Repères de face : clmtrackr (MIT, modèle local). Code : MIT. Aucun réseau au lancement.</p>
+        <p class="hint">Corps, cibles, squelettes, peaux, vêtements, cheveux et accessoires : MakeHuman et sa communauté (CC0, voir resources/CREDITS.md). Repères de face : clmtrackr (MIT, modèle local). Code : MIT. Aucun réseau au lancement.</p>
       </section>
     </aside>
   </div>

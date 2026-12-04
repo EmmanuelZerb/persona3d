@@ -1,4 +1,4 @@
-"""Vérifie qu'un .glb exporté par Persona 3D s'ouvre dans Blender avec son squelette et sa texture, et en rend une image.
+"""Vérifie qu'un .glb exporté par Persona 3D s'ouvre dans Blender avec son squelette, sa texture et sa tenue skinnée, et en rend une image.
 
     /Applications/Blender.app/Contents/MacOS/Blender -b --python tools/check-glb-blender.py -- personnage.glb [rendu.png]
 
@@ -23,8 +23,9 @@ for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 bpy.ops.import_scene.gltf(filepath=glb)
 
+in_scene = {o.name for o in bpy.context.scene.objects}
 arm = [o for o in bpy.data.objects if o.type == "ARMATURE"]
-meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.name in in_scene and not o.name.lower().startswith("icosph")]  # sans la forme d'os (icosphère) créée par l'importateur
 summary = {
     "file": glb,
     "armatures": [{"name": a.name, "bones": len(a.data.bones), "roots": [b.name for b in a.data.bones if not b.parent]} for a in arm],
@@ -34,11 +35,16 @@ summary = {
     "materials": [{"name": mat.name, "image": next((n.image.name for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and n.image), None)} for mat in bpy.data.materials if mat.users],
     "images": [{"name": im.name, "size": list(im.size)} for im in bpy.data.images if im.users],
 }
-body = max(meshes, key=lambda m: len(m.data.vertices)) if meshes else None
-ok = bool(arm) and body is not None and summary["meshes"][[m.name for m in meshes].index(body.name)]["armature_modifier"] and any(i["size"][0] > 0 for i in summary["images"])
+body = next((m for m in meshes if m.name == "Personnage"), None) or (max(meshes, key=lambda m: len(m.data.vertices)) if meshes else None)
+# v2 : chaque pièce de tenue (nœud avec `skin`) doit arriver avec ses groupes de sommets et son modificateur Armature
+skinned = [m for m in summary["meshes"] if m["vertex_groups"] > 0]
+summary["skinned_meshes"] = [m["name"] for m in skinned]
+ok = bool(arm) and body is not None and summary["meshes"][[m.name for m in meshes].index(body.name)]["armature_modifier"] \
+    and any(i["size"][0] > 0 for i in summary["images"]) and all(m["armature_modifier"] for m in skinned)
 summary["ok"] = ok
 if body is not None:
-    bb = [body.matrix_world @ Vector(c) for c in body.bound_box]
+    # hauteur de l'ensemble (le corps seul est troué sous les vêtements)
+    bb = [m.matrix_world @ Vector(c) for m in meshes for c in m.bound_box]
     summary["height_m"] = round(max(v.z for v in bb) - min(v.z for v in bb), 3)
 
 if out_png and body is not None:
