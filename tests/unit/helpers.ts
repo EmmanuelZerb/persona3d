@@ -23,5 +23,5 @@ export function loadCore() {
   }))();
   return cache;
 }
-export const loadProxy = (id: string) => ProxyMesh.fromBuffer(readRes('proxies/' + id + '.p3d'));
+export const loadProxy = (id: string, gz = false) => ProxyMesh.fromBuffer(readRes('proxies/' + id + '.p3d' + (gz ? '.gz' : '')));
 export const loadRig = (name: string) => readJson<RigDef>('rigs/' + name + '.json');

@@ -4,6 +4,7 @@ import { DEFAULT_MACRO, macroTargetStack, type MacroConfig, type MacroValues } f
 import type { SliderCatalog, SliderValues } from './sliders';
 import { slidersToTargetWeights } from './sliders';
 import type { TargetPack, TargetWeights } from './targets';
+import { EMPTY_OUTFIT, type Outfit } from './outfit';
 
 export interface Appearance {
   skin: string;        // id de peau (resources/assets.json)
@@ -16,6 +17,7 @@ export interface HumanState {
   macro: MacroValues;
   sliders: Record<string, number>;
   appearance: Appearance;
+  outfit?: Outfit;
 }
 
 export const DEFAULT_APPEARANCE: Appearance = { skin: 'young_caucasian_male', eyes: 'brown', eyebrows: 'eyebrow001', eyelashes: 'eyelashes01' };
@@ -24,6 +26,7 @@ export class Human {
   macro: MacroValues = { ...DEFAULT_MACRO, race: { ...DEFAULT_MACRO.race } };
   sliders: SliderValues = new Map();
   appearance: Appearance = { ...DEFAULT_APPEARANCE };
+  outfit: Outfit = EMPTY_OUTFIT;
   readonly positions: Float32Array;
   private dirty = true;
 
@@ -64,13 +67,14 @@ export class Human {
   invalidate(): void { this.dirty = true; }
 
   toJSON(): HumanState {
-    return { macro: { ...this.macro, race: { ...this.macro.race } }, sliders: Object.fromEntries(this.sliders), appearance: { ...this.appearance } };
+    return { macro: { ...this.macro, race: { ...this.macro.race } }, sliders: Object.fromEntries(this.sliders), appearance: { ...this.appearance }, outfit: { items: this.outfit.items.map((i) => ({ ...i, color: i.color ? { ...i.color } : i.color })) } };
   }
 
   load(state: Partial<HumanState>): void {
     if (state.macro) this.macro = { ...DEFAULT_MACRO, ...state.macro, race: { ...DEFAULT_MACRO.race, ...state.macro.race } };
     if (state.sliders) this.sliders = new Map(Object.entries(state.sliders));
     if (state.appearance) this.appearance = { ...DEFAULT_APPEARANCE, ...state.appearance };
+    this.outfit = state.outfit && Array.isArray(state.outfit.items) ? { items: state.outfit.items.filter((i) => typeof i.id === 'string').map((i) => ({ ...i })) } : EMPTY_OUTFIT;
     this.dirty = true;
   }
 
