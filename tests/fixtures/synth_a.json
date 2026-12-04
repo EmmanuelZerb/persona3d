@@ -1,0 +1,28 @@
+{
+  "macro": {
+    "gender": 1.0,
+    "age": 0.55,
+    "muscle": 0.5,
+    "weight": 0.55,
+    "proportions": 0.5,
+    "height": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "caucasian": 1.0,
+      "asian": 0.0,
+      "african": 0.0
+    }
+  },
+  "targets": {
+    "nose/nose-scale-horiz-incr": 0.7,
+    "chin/chin-prominent-incr": 0.6,
+    "eyes/l-eye-trans-in": 0.4,
+    "eyes/r-eye-trans-in": 0.4,
+    "mouth/mouth-scale-horiz-decr": 0.4,
+    "head/head-square": 0.5
+  },
+  "skin": "middleage_caucasian_male",
+  "eyes": "brown",
+  "note": "visage synth\u00e9tique MakeHuman CC0, aucune vraie personne"
+}

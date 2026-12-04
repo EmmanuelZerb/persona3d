@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:" />
+  <title>Persona 3D</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand"><span class="logo">P3D</span> Persona 3D</div>
+      <div class="status" id="status">Chargement des ressources…</div>
+      <div class="topbar-right">
+        <span id="height-readout" class="readout" title="Taille du personnage">— m</span>
+        <span id="fps" class="readout" title="Images par seconde">— i/s</span>
+        <button id="btn-reset" class="ghost" title="Remettre tous les curseurs à zéro">Réinitialiser</button>
+        <button id="btn-save" class="ghost" title="Enregistrer le personnage (.p3d.json)">Enregistrer</button>
+        <button id="btn-load" class="ghost" title="Ouvrir un personnage">Ouvrir</button>
+      </div>
+    </header>
+    <aside id="left">
+      <nav id="group-tabs"></nav>
+      <div id="sliders"></div>
+    </aside>
+    <main id="viewport">
+      <canvas id="gl"></canvas>
+      <div id="view-tools">
+        <button data-frame="body" class="active">Corps</button>
+        <button data-frame="face">Visage</button>
+        <button id="btn-wire" title="Afficher les repères du visage sur le modèle">Repères</button>
+        <button id="btn-turn" title="Rotation automatique">Tourner</button>
+      </div>
+    </main>
+    <aside id="right">
+      <section class="panel" id="panel-look">
+        <h2>Apparence</h2>
+        <div class="row"><label for="sel-skin">Peau</label><select id="sel-skin"></select></div>
+        <div class="row"><label for="sel-eyes">Yeux</label><select id="sel-eyes"></select></div>
+        <div class="row"><label for="sel-brows">Sourcils</label><select id="sel-brows"></select></div>
+        <div class="row"><label for="sel-lashes">Cils</label><select id="sel-lashes"></select></div>
+      </section>
+      <section class="panel" id="panel-photos">
+        <h2>Visage à partir de photos</h2>
+        <p class="hint">Les photos restent sur cette machine : aucun réseau, aucune IA, rien n’est enregistré sur la personne. Glisse une photo de face et une de profil, vérifie les repères (tu peux les déplacer), puis « Ajuster ».</p>
+        <div class="photo-slot" id="slot-front" data-kind="frontal">
+          <div class="slot-head"><strong>Photo de face</strong><span class="slot-info" id="info-front">aucune</span><button class="small" data-open="frontal">Choisir…</button><button class="small ghost" data-clear="frontal">×</button></div>
+          <div class="slot-body"><canvas class="photo-canvas" id="canvas-front"></canvas><div class="drop-hint">Glisser une photo de face ici</div></div>
+          <div class="slot-actions">
+            <button data-detect="frontal" class="small">Détecter les repères</button>
+            <button data-box="frontal" class="small ghost" title="Si la détection échoue : tracer un cadre autour du visage">Cadrer à la main</button>
+            <label class="small-label"><input type="checkbox" id="show-mesh-front" checked /> Projection du modèle</label>
+          </div>
+        </div>
+        <div class="photo-slot" id="slot-profile" data-kind="profile">
+          <div class="slot-head"><strong>Photo de profil</strong><span class="slot-info" id="info-profile">aucune</span><button class="small" data-open="profile">Choisir…</button><button class="small ghost" data-clear="profile">×</button></div>
+          <div class="slot-body"><canvas class="photo-canvas" id="canvas-profile"></canvas><div class="drop-hint">Glisser une photo de profil ici</div></div>
+          <div class="slot-actions">
+            <button data-detect="profile" class="small">Détecter la silhouette</button>
+            <label class="small-label">Nez vers <select id="sel-nosedir"><option value="-1">la gauche</option><option value="1">la droite</option></select></label>
+            <label class="small-label"><input type="checkbox" id="show-mesh-profile" checked /> Projection du modèle</label>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="panel-fit">
+        <h2>Ajustement du visage</h2>
+        <div class="row"><label for="fit-lambda">Fidélité ↔ prudence</label><input type="range" id="fit-lambda" min="0.02" max="2" step="0.01" value="0.5" /><span class="val" id="fit-lambda-val">0.50</span></div>
+        <div class="row"><button id="btn-fit" disabled>Ajuster le visage aux repères</button><button id="btn-unfit" class="ghost" disabled>Annuler</button></div>
+        <div id="fit-report" class="report">Charge au moins une photo avec ses repères.</div>
+      </section>
+      <section class="panel" id="panel-texture">
+        <h2>Texture du visage</h2>
+        <div class="row"><label for="tex-opacity">Force</label><input type="range" id="tex-opacity" min="0" max="1" step="0.01" value="1" /><span class="val">1.00</span></div>
+        <div class="row"><label for="tex-bright">Luminosité</label><input type="range" id="tex-bright" min="-1" max="1" step="0.01" value="0" /><span class="val">0.00</span></div>
+        <div class="row"><label for="tex-warm">Teinte</label><input type="range" id="tex-warm" min="-1" max="1" step="0.01" value="0" /><span class="val">0.00</span></div>
+        <div class="row"><label for="tex-feather">Bord du fondu</label><input type="range" id="tex-feather" min="0" max="160" step="1" value="40" /><span class="val">40</span></div>
+        <div class="row"><label class="small-label"><input type="checkbox" id="tex-match" checked /> Égaliser la couleur avec la peau</label></div>
+        <div class="row"><button id="btn-project" disabled>Projeter les photos sur la peau</button><button id="btn-unproject" class="ghost" disabled>Retirer</button></div>
+        <div class="row"><canvas id="tex-preview" width="256" height="256" title="Texture de peau résultante"></canvas><div id="tex-report" class="report">Aucune projection.</div></div>
+      </section>
+      <section class="panel" id="panel-export">
+        <h2>Export</h2>
+        <div class="row"><label for="sel-rig">Squelette</label><select id="sel-rig"><option value="game_engine">Jeu (53 os, type Unreal/Unity/Mixamo)</option><option value="default_no_toes">MakeHuman complet (163 os, visage)</option></select></div>
+        <div class="row"><label for="sel-texsize">Texture</label><select id="sel-texsize"><option value="2048">2048 px</option><option value="1024">1024 px</option><option value="4096">4096 px</option></select></div>
+        <div class="row"><label class="small-label"><input type="checkbox" id="exp-eyes" checked /> Yeux, sourcils et cils</label></div>
+        <div class="row"><button id="btn-export">Exporter en .glb</button></div>
+        <div id="export-report" class="report">Fichier glTF binaire, mètres, Y en haut, regard vers +Z. S’ouvre dans Blender, Unity, Three.js, Mixamo.</div>
+      </section>
+      <section class="panel" id="panel-about">
+        <h2>À propos</h2>
+        <p class="hint">Corps, cibles, squelettes et peaux : MakeHuman (CC0). Repères de face : clmtrackr (MIT, modèle local). Code : MIT. Aucun réseau au lancement.</p>
+      </section>
+    </aside>
+  </div>
+  <div id="overlay-box" hidden><div class="box-hint">Trace un rectangle autour du visage, puis relâche.</div></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

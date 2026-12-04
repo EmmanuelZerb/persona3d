@@ -1,0 +1,199 @@
+{
+ "skins": [
+  {
+   "id": "young_caucasian_male",
+   "file": "skins/young_caucasian_male.jpg",
+   "age": "young",
+   "origin": "caucasian",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_caucasian_female",
+   "file": "skins/young_caucasian_female.jpg",
+   "age": "young",
+   "origin": "caucasian",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_asian_male",
+   "file": "skins/young_asian_male.jpg",
+   "age": "young",
+   "origin": "asian",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_asian_female",
+   "file": "skins/young_asian_female.jpg",
+   "age": "young",
+   "origin": "asian",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_african_male",
+   "file": "skins/young_african_male.jpg",
+   "age": "young",
+   "origin": "african",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_african_female",
+   "file": "skins/young_african_female.jpg",
+   "age": "young",
+   "origin": "african",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "middleage_caucasian_male",
+   "file": "skins/middleage_caucasian_male.jpg",
+   "age": "middleage",
+   "origin": "caucasian",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "middleage_caucasian_female",
+   "file": "skins/middleage_caucasian_female.jpg",
+   "age": "middleage",
+   "origin": "caucasian",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "middleage_asian_male",
+   "file": "skins/middleage_asian_male.jpg",
+   "age": "middleage",
+   "origin": "asian",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "middleage_asian_female",
+   "file": "skins/middleage_asian_female.jpg",
+   "age": "middleage",
+   "origin": "asian",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "middleage_african_male",
+   "file": "skins/middleage_african_male.jpg",
+   "age": "middleage",
+   "origin": "african",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "middleage_african_female",
+   "file": "skins/middleage_african_female.jpg",
+   "age": "middleage",
+   "origin": "african",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "old_caucasian_male",
+   "file": "skins/old_caucasian_male.jpg",
+   "age": "old",
+   "origin": "caucasian",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "old_caucasian_female",
+   "file": "skins/old_caucasian_female.jpg",
+   "age": "old",
+   "origin": "caucasian",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "old_asian_male",
+   "file": "skins/old_asian_male.jpg",
+   "age": "old",
+   "origin": "asian",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "old_asian_female",
+   "file": "skins/old_asian_female.jpg",
+   "age": "old",
+   "origin": "asian",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "old_african_male",
+   "file": "skins/old_african_male.jpg",
+   "age": "old",
+   "origin": "african",
+   "sex": "male",
+   "license": "CC0",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "old_african_female",
+   "file": "skins/old_african_female.jpg",
+   "age": "old",
+   "origin": "african",
+   "sex": "female",
+   "license": "CC0",
+   "source": "MakeHuman"
+  }
+ ],
+ "eyes": [
+  "eyes_low-poly"
+ ],
+ "eyeMaterials": {
+  "brown": "eye_brown.png",
+  "brownlight": "eye_brownlight.png",
+  "blue": "eye_blue.png",
+  "deepblue": "eye_deepblue.png",
+  "bluegreen": "eye_bluegreen.png",
+  "green": "eye_green.png",
+  "grey": "eye_grey.png",
+  "ice": "eye_ice.png"
+ },
+ "eyebrows": [
+  "eyebrow001",
+  "eyebrow002",
+  "eyebrow003",
+  "eyebrow004",
+  "eyebrow005",
+  "eyebrow006",
+  "eyebrow007",
+  "eyebrow008",
+  "eyebrow009",
+  "eyebrow010",
+  "eyebrow011",
+  "eyebrow012"
+ ],
+ "eyelashes": [
+  "eyelashes01",
+  "eyelashes02",
+  "eyelashes03",
+  "eyelashes04"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "persona3d",
+  "version": "0.1.0",
+  "description": "Créateur de personnages 3D (corps paramétrique MakeHuman, visage à partir de photos, export glTF riggé) — tout en local, sans IA ni service externe.",
+  "main": "./out/main/index.js",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "convert": "node tools/convert-mpfb.mjs",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "e2e": "npm run build && playwright test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.187.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "electron": "^45.6.1",
+    "electron-vite": "^6.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "clmtrackr": "^1.1.2",
+    "three": "^0.187.0"
+  }
+}

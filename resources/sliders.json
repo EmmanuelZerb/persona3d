@@ -1,0 +1,3853 @@
+{
+ "groups": [
+  {
+   "id": "macro",
+   "label": "Principal",
+   "face": false,
+   "sliders": [
+    {
+     "id": "macro.gender",
+     "label": "Genre",
+     "kind": "macro",
+     "key": "gender",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "Féminin",
+      "Masculin"
+     ]
+    },
+    {
+     "id": "macro.age",
+     "label": "Âge",
+     "kind": "macro",
+     "key": "age",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "Bébé",
+      "Âgé"
+     ],
+     "marks": {
+      "0": "1 an",
+      "1": "90 ans",
+      "0.1875": "11 ans",
+      "0.5": "25 ans"
+     }
+    },
+    {
+     "id": "macro.muscle",
+     "label": "Musculature",
+     "kind": "macro",
+     "key": "muscle",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "Peu",
+      "Très"
+     ]
+    },
+    {
+     "id": "macro.weight",
+     "label": "Corpulence",
+     "kind": "macro",
+     "key": "weight",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "Mince",
+      "Fort"
+     ]
+    },
+    {
+     "id": "macro.height",
+     "label": "Taille",
+     "kind": "macro",
+     "key": "height",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "Petit",
+      "Grand"
+     ]
+    },
+    {
+     "id": "macro.proportions",
+     "label": "Proportions",
+     "kind": "macro",
+     "key": "proportions",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "Singulières",
+      "Idéales"
+     ]
+    },
+    {
+     "id": "macro.caucasian",
+     "label": "Origine européenne",
+     "kind": "race",
+     "key": "caucasian",
+     "min": 0,
+     "max": 1,
+     "default": 0.3333333333333333
+    },
+    {
+     "id": "macro.african",
+     "label": "Origine africaine",
+     "kind": "race",
+     "key": "african",
+     "min": 0,
+     "max": 1,
+     "default": 0.3333333333333333
+    },
+    {
+     "id": "macro.asian",
+     "label": "Origine asiatique",
+     "kind": "race",
+     "key": "asian",
+     "min": 0,
+     "max": 1,
+     "default": 0.3333333333333333
+    },
+    {
+     "id": "macro.cupsize",
+     "label": "Poitrine (bonnet)",
+     "kind": "macro",
+     "key": "cupsize",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "poles": [
+      "A",
+      "D"
+     ]
+    },
+    {
+     "id": "macro.firmness",
+     "label": "Poitrine (fermeté)",
+     "kind": "macro",
+     "key": "firmness",
+     "min": 0,
+     "max": 1,
+     "default": 0.5
+    }
+   ]
+  },
+  {
+   "id": "head",
+   "label": "Tête",
+   "face": true,
+   "sliders": [
+    {
+     "id": "head.head-angle-in-out",
+     "label": "Angle",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-angle-in",
+     "pos": "head/head-angle-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "head.head-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-scale-vert-decr",
+     "pos": "head/head-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "head.head-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-trans-backward",
+     "pos": "head/head-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "head.head-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-trans-down",
+     "pos": "head/head-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "head.head-fat-decr-incr",
+     "label": "Graisse",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-fat-decr",
+     "pos": "head/head-fat-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "head.head-invertedtriangular",
+     "label": "Triangle inversé",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-invertedtriangular",
+     "poles": null
+    },
+    {
+     "id": "head.head-diamond",
+     "label": "Losange",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-diamond",
+     "poles": null
+    },
+    {
+     "id": "head.head-oval",
+     "label": "Ovale",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-oval",
+     "poles": null
+    },
+    {
+     "id": "head.head-rectangular",
+     "label": "Rectangulaire",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-rectangular",
+     "poles": null
+    },
+    {
+     "id": "head.head-trans-in-out",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-trans-in",
+     "pos": "head/head-trans-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "head.head-back-scale-depth-decr-incr",
+     "label": "Profondeur arrière",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-back-scale-depth-decr",
+     "pos": "head/head-back-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "head.head-round",
+     "label": "Rond",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-round",
+     "poles": null
+    },
+    {
+     "id": "head.head-age-decr-incr",
+     "label": "Âge",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-age-decr",
+     "pos": "head/head-age-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "head.head-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-scale-depth-decr",
+     "pos": "head/head-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "head.head-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "head/head-scale-horiz-decr",
+     "pos": "head/head-scale-horiz-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "head.head-triangular",
+     "label": "Triangulaire",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-triangular",
+     "poles": null
+    },
+    {
+     "id": "head.head-square",
+     "label": "Carré",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "head/head-square",
+     "poles": null
+    }
+   ]
+  },
+  {
+   "id": "forehead",
+   "label": "Front",
+   "face": true,
+   "sliders": [
+    {
+     "id": "forehead.forehead-temple-decr-incr",
+     "label": "Tempes",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "forehead/forehead-temple-decr",
+     "pos": "forehead/forehead-temple-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "forehead.forehead-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "forehead/forehead-trans-backward",
+     "pos": "forehead/forehead-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "forehead.forehead-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "forehead/forehead-scale-vert-decr",
+     "pos": "forehead/forehead-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "forehead.forehead-nubian-decr-incr",
+     "label": "Bombé",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "forehead/forehead-nubian-decr",
+     "pos": "forehead/forehead-nubian-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eyebrows",
+   "label": "Sourcils",
+   "face": true,
+   "sliders": [
+    {
+     "id": "eyebrows.eyebrows-angle-down-up",
+     "label": "Angle",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "eyebrows/eyebrows-angle-down",
+     "pos": "eyebrows/eyebrows-angle-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyebrows.eyebrows-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "eyebrows/eyebrows-trans-down",
+     "pos": "eyebrows/eyebrows-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyebrows.eyebrows-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "eyebrows/eyebrows-trans-backward",
+     "pos": "eyebrows/eyebrows-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eyes",
+   "label": "Yeux",
+   "face": true,
+   "sliders": [
+    {
+     "id": "eyes.eye-corner1-down-up",
+     "label": "Coin externe",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-corner1-down",
+      "right": "eyes/r-eye-corner1-down"
+     },
+     "pos": {
+      "left": "eyes/l-eye-corner1-up",
+      "right": "eyes/r-eye-corner1-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyes.eye-height1-decr-incr",
+     "label": "Ouverture",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-height1-decr",
+      "right": "eyes/r-eye-height1-decr"
+     },
+     "pos": {
+      "left": "eyes/l-eye-height1-incr",
+      "right": "eyes/r-eye-height1-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "eyes.eye-scale-decr-incr",
+     "label": "Taille",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-scale-decr",
+      "right": "eyes/r-eye-scale-decr"
+     },
+     "pos": {
+      "left": "eyes/l-eye-scale-incr",
+      "right": "eyes/r-eye-scale-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "eyes.eye-push1-in-out",
+     "label": "Enfoncement (haut)",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-push1-in",
+      "right": "eyes/r-eye-push1-in"
+     },
+     "pos": {
+      "left": "eyes/l-eye-push1-out",
+      "right": "eyes/r-eye-push1-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "eyes.eye-eyefold-down-up",
+     "label": "Pli de paupière",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-eyefold-down",
+      "right": "eyes/r-eye-eyefold-down"
+     },
+     "pos": {
+      "left": "eyes/l-eye-eyefold-up",
+      "right": "eyes/r-eye-eyefold-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyes.eye-height3-decr-incr",
+     "label": "Hauteur (haut)",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-height3-decr",
+      "right": "eyes/r-eye-height3-decr"
+     },
+     "pos": {
+      "left": "eyes/l-eye-height3-incr",
+      "right": "eyes/r-eye-height3-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "eyes.eye-height2-decr-incr",
+     "label": "Hauteur (bas)",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-height2-decr",
+      "right": "eyes/r-eye-height2-decr"
+     },
+     "pos": {
+      "left": "eyes/l-eye-height2-incr",
+      "right": "eyes/r-eye-height2-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "eyes.eye-bag-decr-incr",
+     "label": "Poches",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-bag-decr",
+      "right": "eyes/r-eye-bag-decr"
+     },
+     "pos": {
+      "left": "eyes/l-eye-bag-incr",
+      "right": "eyes/r-eye-bag-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "eyes.eye-push2-in-out",
+     "label": "Enfoncement (bas)",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-push2-in",
+      "right": "eyes/r-eye-push2-in"
+     },
+     "pos": {
+      "left": "eyes/l-eye-push2-out",
+      "right": "eyes/r-eye-push2-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "eyes.eye-trans-down-up",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-trans-down",
+      "right": "eyes/r-eye-trans-down"
+     },
+     "pos": {
+      "left": "eyes/l-eye-trans-up",
+      "right": "eyes/r-eye-trans-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyes.eye-bag-height-decr-incr",
+     "label": "Hauteur des poches",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-bag-height-decr",
+      "right": "eyes/r-eye-bag-height-decr"
+     },
+     "pos": {
+      "left": "eyes/l-eye-bag-height-incr",
+      "right": "eyes/r-eye-bag-height-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "eyes.eye-epicanthus-in-out",
+     "label": "Épicanthus",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-epicanthus-in",
+      "right": "eyes/r-eye-epicanthus-in"
+     },
+     "pos": {
+      "left": "eyes/l-eye-epicanthus-out",
+      "right": "eyes/r-eye-epicanthus-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "eyes.eye-eyefold-angle-down-up",
+     "label": "Angle du pli",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-eyefold-angle-down",
+      "right": "eyes/r-eye-eyefold-angle-down"
+     },
+     "pos": {
+      "left": "eyes/l-eye-eyefold-angle-up",
+      "right": "eyes/r-eye-eyefold-angle-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyes.eye-bag-in-out",
+     "label": "Poches",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-bag-in",
+      "right": "eyes/r-eye-bag-in"
+     },
+     "pos": {
+      "left": "eyes/l-eye-bag-out",
+      "right": "eyes/r-eye-bag-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "eyes.eye-corner2-down-up",
+     "label": "Coin interne",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-corner2-down",
+      "right": "eyes/r-eye-corner2-down"
+     },
+     "pos": {
+      "left": "eyes/l-eye-corner2-up",
+      "right": "eyes/r-eye-corner2-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "eyes.eye-trans-in-out",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-trans-in",
+      "right": "eyes/r-eye-trans-in"
+     },
+     "pos": {
+      "left": "eyes/l-eye-trans-out",
+      "right": "eyes/r-eye-trans-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "eyes.eye-eyefold-concave-convex",
+     "label": "Pli de paupière",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "eyes/l-eye-eyefold-concave",
+      "right": "eyes/r-eye-eyefold-concave"
+     },
+     "pos": {
+      "left": "eyes/l-eye-eyefold-convex",
+      "right": "eyes/r-eye-eyefold-convex"
+     },
+     "poles": [
+      "concave",
+      "convexe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nose",
+   "label": "Nez",
+   "face": true,
+   "sliders": [
+    {
+     "id": "nose.nose-nostrils-angle-down-up",
+     "label": "Angle des narines",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-nostrils-angle-down",
+     "pos": "nose/nose-nostrils-angle-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "nose.nose-flaring-decr-incr",
+     "label": "Évasement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-flaring-decr",
+     "pos": "nose/nose-flaring-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-curve-concave-convex",
+     "label": "Courbure",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-curve-concave",
+     "pos": "nose/nose-curve-convex",
+     "poles": [
+      "concave",
+      "convexe"
+     ]
+    },
+    {
+     "id": "nose.nose-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-scale-depth-decr",
+     "pos": "nose/nose-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-scale-vert-decr",
+     "pos": "nose/nose-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-point-width-decr-incr",
+     "label": "Largeur de la pointe",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-point-width-decr",
+     "pos": "nose/nose-point-width-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-scale-horiz-decr",
+     "pos": "nose/nose-scale-horiz-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-width1-decr-incr",
+     "label": "Largeur (base)",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-width1-decr",
+     "pos": "nose/nose-width1-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-trans-backward",
+     "pos": "nose/nose-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "nose.nose-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-trans-down",
+     "pos": "nose/nose-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "nose.nose-hump-decr-incr",
+     "label": "Bosse",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-hump-decr",
+     "pos": "nose/nose-hump-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-nostrils-width-decr-incr",
+     "label": "Largeur des narines",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-nostrils-width-decr",
+     "pos": "nose/nose-nostrils-width-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-trans-in-out",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-trans-in",
+     "pos": "nose/nose-trans-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "nose.nose-greek-decr-incr",
+     "label": "Nez grec",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-greek-decr",
+     "pos": "nose/nose-greek-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-point-down-up",
+     "label": "Pointe",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-point-down",
+     "pos": "nose/nose-point-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "nose.nose-width2-decr-incr",
+     "label": "Largeur (milieu)",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-width2-decr",
+     "pos": "nose/nose-width2-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-width3-decr-incr",
+     "label": "Largeur (haut)",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-width3-decr",
+     "pos": "nose/nose-width3-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-septumangle-decr-incr",
+     "label": "Angle de la cloison",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-septumangle-decr",
+     "pos": "nose/nose-septumangle-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "nose.nose-base-down-up",
+     "label": "Base",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-base-down",
+     "pos": "nose/nose-base-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "nose.nose-compression-compress-uncompress",
+     "label": "Compression",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-compression-compress",
+     "pos": "nose/nose-compression-uncompress",
+     "poles": [
+      "comprimé",
+      "étiré"
+     ]
+    },
+    {
+     "id": "nose.nose-volume-decr-incr",
+     "label": "Volume",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "nose/nose-volume-decr",
+     "pos": "nose/nose-volume-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cheek",
+   "label": "Joues",
+   "face": true,
+   "sliders": [
+    {
+     "id": "cheek.cheek-trans-down-up",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "cheek/l-cheek-trans-down",
+      "right": "cheek/r-cheek-trans-down"
+     },
+     "pos": {
+      "left": "cheek/l-cheek-trans-up",
+      "right": "cheek/r-cheek-trans-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "cheek.cheek-volume-decr-incr",
+     "label": "Volume",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "cheek/l-cheek-volume-decr",
+      "right": "cheek/r-cheek-volume-decr"
+     },
+     "pos": {
+      "left": "cheek/l-cheek-volume-incr",
+      "right": "cheek/r-cheek-volume-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "cheek.cheek-inner-decr-incr",
+     "label": "Intérieur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "cheek/l-cheek-inner-decr",
+      "right": "cheek/r-cheek-inner-decr"
+     },
+     "pos": {
+      "left": "cheek/l-cheek-inner-incr",
+      "right": "cheek/r-cheek-inner-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "cheek.cheek-bones-decr-incr",
+     "label": "Ossature",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "cheek/l-cheek-bones-decr",
+      "right": "cheek/r-cheek-bones-decr"
+     },
+     "pos": {
+      "left": "cheek/l-cheek-bones-incr",
+      "right": "cheek/r-cheek-bones-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth",
+   "label": "Bouche",
+   "face": true,
+   "sliders": [
+    {
+     "id": "mouth.mouth-lowerlip-height-decr-incr",
+     "label": "Lèvre inférieure hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-lowerlip-height-decr",
+     "pos": "mouth/mouth-lowerlip-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-scale-horiz-decr",
+     "pos": "mouth/mouth-scale-horiz-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-cupidsbow-decr-incr",
+     "label": "Arc de Cupidon",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-cupidsbow-decr",
+     "pos": "mouth/mouth-cupidsbow-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-laugh-lines-in-out",
+     "label": "Rides du sourire",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-laugh-lines-in",
+     "pos": "mouth/mouth-laugh-lines-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "mouth.mouth-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-scale-depth-decr",
+     "pos": "mouth/mouth-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-lowerlip-volume-decr-incr",
+     "label": "Lèvre inférieure volume",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-lowerlip-volume-decr",
+     "pos": "mouth/mouth-lowerlip-volume-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-angles-down-up",
+     "label": "Commissures",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-angles-down",
+     "pos": "mouth/mouth-angles-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "mouth.mouth-upperlip-ext-down-up",
+     "label": "Lèvre supérieure extrémités",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-upperlip-ext-down",
+     "pos": "mouth/mouth-upperlip-ext-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "mouth.mouth-lowerlip-width-decr-incr",
+     "label": "Lèvre inférieure largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-lowerlip-width-decr",
+     "pos": "mouth/mouth-lowerlip-width-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-trans-backward",
+     "pos": "mouth/mouth-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "mouth.mouth-upperlip-width-decr-incr",
+     "label": "Lèvre supérieure largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-upperlip-width-decr",
+     "pos": "mouth/mouth-upperlip-width-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-scale-vert-decr",
+     "pos": "mouth/mouth-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-dimples-in-out",
+     "label": "Fossettes",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-dimples-in",
+     "pos": "mouth/mouth-dimples-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "mouth.mouth-upperlip-height-decr-incr",
+     "label": "Lèvre supérieure hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-upperlip-height-decr",
+     "pos": "mouth/mouth-upperlip-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-upperlip-volume-decr-incr",
+     "label": "Lèvre supérieure volume",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-upperlip-volume-decr",
+     "pos": "mouth/mouth-upperlip-volume-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-cupidsbow-width-decr-incr",
+     "label": "Largeur de l’arc",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-cupidsbow-width-decr",
+     "pos": "mouth/mouth-cupidsbow-width-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "mouth.mouth-lowerlip-ext-down-up",
+     "label": "Lèvre inférieure extrémités",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-lowerlip-ext-down",
+     "pos": "mouth/mouth-lowerlip-ext-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "mouth.mouth-upperlip-middle-down-up",
+     "label": "Lèvre supérieure milieu",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-upperlip-middle-down",
+     "pos": "mouth/mouth-upperlip-middle-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "mouth.mouth-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-trans-down",
+     "pos": "mouth/mouth-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "mouth.mouth-trans-in-out",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-trans-in",
+     "pos": "mouth/mouth-trans-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "mouth.mouth-lowerlip-middle-down-up",
+     "label": "Lèvre inférieure milieu",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-lowerlip-middle-down",
+     "pos": "mouth/mouth-lowerlip-middle-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "mouth.mouth-philtrum-volume-decr-incr",
+     "label": "Philtrum volume",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "mouth/mouth-philtrum-volume-decr",
+     "pos": "mouth/mouth-philtrum-volume-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chin",
+   "label": "Menton",
+   "face": true,
+   "sliders": [
+    {
+     "id": "chin.chin-jaw-drop-decr-incr",
+     "label": "Mâchoire tombante",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-jaw-drop-decr",
+     "pos": "chin/chin-jaw-drop-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "chin.chin-height-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-height-decr",
+     "pos": "chin/chin-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "chin.chin-prominent-decr-incr",
+     "label": "Proéminence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-prominent-decr",
+     "pos": "chin/chin-prominent-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "chin.chin-bones-decr-incr",
+     "label": "Ossature",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-bones-decr",
+     "pos": "chin/chin-bones-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "chin.chin-width-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-width-decr",
+     "pos": "chin/chin-width-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "chin.chin-cleft-decr-incr",
+     "label": "Fossette",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-cleft-decr",
+     "pos": "chin/chin-cleft-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "chin.chin-triangle",
+     "label": "Triangulaire",
+     "kind": "simple",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "neg": null,
+     "pos": "chin/chin-triangle",
+     "poles": null
+    },
+    {
+     "id": "chin.chin-prognathism-decr-incr",
+     "label": "Prognathisme",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "chin/chin-prognathism-decr",
+     "pos": "chin/chin-prognathism-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ears",
+   "label": "Oreilles",
+   "face": true,
+   "sliders": [
+    {
+     "id": "ears.ear-lobe-decr-incr",
+     "label": "Lobe",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-lobe-decr",
+      "right": "ears/r-ear-lobe-decr"
+     },
+     "pos": {
+      "left": "ears/l-ear-lobe-incr",
+      "right": "ears/r-ear-lobe-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "ears.ear-shape-square-round",
+     "label": "Forme",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-shape-square",
+      "right": "ears/r-ear-shape-square"
+     },
+     "pos": {
+      "left": "ears/l-ear-shape-round",
+      "right": "ears/r-ear-shape-round"
+     },
+     "poles": [
+      "carré",
+      "rond"
+     ]
+    },
+    {
+     "id": "ears.ear-trans-backward-forward",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-trans-backward",
+      "right": "ears/r-ear-trans-backward"
+     },
+     "pos": {
+      "left": "ears/l-ear-trans-forward",
+      "right": "ears/r-ear-trans-forward"
+     },
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "ears.ear-rot-backward-forward",
+     "label": "Rotation",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-rot-backward",
+      "right": "ears/r-ear-rot-backward"
+     },
+     "pos": {
+      "left": "ears/l-ear-rot-forward",
+      "right": "ears/r-ear-rot-forward"
+     },
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "ears.ear-trans-down-up",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-trans-down",
+      "right": "ears/r-ear-trans-down"
+     },
+     "pos": {
+      "left": "ears/l-ear-trans-up",
+      "right": "ears/r-ear-trans-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "ears.ear-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-scale-vert-decr",
+      "right": "ears/r-ear-scale-vert-decr"
+     },
+     "pos": {
+      "left": "ears/l-ear-scale-vert-incr",
+      "right": "ears/r-ear-scale-vert-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "ears.ear-flap-decr-incr",
+     "label": "Décollement",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-flap-decr",
+      "right": "ears/r-ear-flap-decr"
+     },
+     "pos": {
+      "left": "ears/l-ear-flap-incr",
+      "right": "ears/r-ear-flap-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "ears.ear-shape-pointed-triangle",
+     "label": "Forme",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-shape-pointed",
+      "right": "ears/r-ear-shape-pointed"
+     },
+     "pos": {
+      "left": "ears/l-ear-shape-triangle",
+      "right": "ears/r-ear-shape-triangle"
+     },
+     "poles": [
+      "pointu",
+      "triangle"
+     ]
+    },
+    {
+     "id": "ears.ear-scale-decr-incr",
+     "label": "Taille",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-scale-decr",
+      "right": "ears/r-ear-scale-decr"
+     },
+     "pos": {
+      "left": "ears/l-ear-scale-incr",
+      "right": "ears/r-ear-scale-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "ears.ear-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-scale-depth-decr",
+      "right": "ears/r-ear-scale-depth-decr"
+     },
+     "pos": {
+      "left": "ears/l-ear-scale-depth-incr",
+      "right": "ears/r-ear-scale-depth-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "ears.ear-wing-decr-incr",
+     "label": "Repli",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "ears/l-ear-wing-decr",
+      "right": "ears/r-ear-wing-decr"
+     },
+     "pos": {
+      "left": "ears/l-ear-wing-incr",
+      "right": "ears/r-ear-wing-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neck",
+   "label": "Cou",
+   "face": true,
+   "sliders": [
+    {
+     "id": "neck.measure-neck-circ-decr-incr",
+     "label": "Circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/measure-neck-circ-decr",
+     "pos": "neck/measure-neck-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.measure-neck-height-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/measure-neck-height-decr",
+     "pos": "neck/measure-neck-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.neck-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-scale-depth-decr",
+     "pos": "neck/neck-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.neck-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-trans-backward",
+     "pos": "neck/neck-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "neck.neck-double-decr-incr",
+     "label": "Double menton",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-double-decr",
+     "pos": "neck/neck-double-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.neck-trans-in-out",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-trans-in",
+     "pos": "neck/neck-trans-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "neck.neck-back-scale-depth-decr-incr",
+     "label": "Profondeur arrière",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-back-scale-depth-decr",
+     "pos": "neck/neck-back-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.neck-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-scale-horiz-decr",
+     "pos": "neck/neck-scale-horiz-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.neck-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-scale-vert-decr",
+     "pos": "neck/neck-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "neck.neck-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "neck/neck-trans-down",
+     "pos": "neck/neck-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torso",
+   "label": "Torse",
+   "face": false,
+   "sliders": [
+    {
+     "id": "torso.torso-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-trans-backward",
+     "pos": "torso/torso-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "torso.torso-muscle-pectoral-decr-incr",
+     "label": "Muscle pectoraux",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-muscle-pectoral-decr",
+     "pos": "torso/torso-muscle-pectoral-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-underbust-circ-decr-incr",
+     "label": "Sous-poitrine circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-underbust-circ-decr",
+     "pos": "torso/measure-underbust-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.torso-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-scale-horiz-decr",
+     "pos": "torso/torso-scale-horiz-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.torso-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-scale-depth-decr",
+     "pos": "torso/torso-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-napetowaist-dist-decr-incr",
+     "label": "Nuque–taille écartement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-napetowaist-dist-decr",
+     "pos": "torso/measure-napetowaist-dist-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-waisttohip-dist-decr-incr",
+     "label": "Taille–hanches écartement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-waisttohip-dist-decr",
+     "pos": "torso/measure-waisttohip-dist-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-shoulder-dist-decr-incr",
+     "label": "Épaules écartement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-shoulder-dist-decr",
+     "pos": "torso/measure-shoulder-dist-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-hips-circ-decr-incr",
+     "label": "Tour de hanches circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-hips-circ-decr",
+     "pos": "torso/measure-hips-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.torso-vshape-decr-incr",
+     "label": "Forme en V",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-vshape-decr",
+     "pos": "torso/torso-vshape-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.torso-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-trans-down",
+     "pos": "torso/torso-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "torso.torso-muscle-dorsi-decr-incr",
+     "label": "Muscle dorsaux",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-muscle-dorsi-decr",
+     "pos": "torso/torso-muscle-dorsi-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-waist-circ-decr-incr",
+     "label": "Taille circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-waist-circ-decr",
+     "pos": "torso/measure-waist-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-frontchest-dist-decr-incr",
+     "label": "Frontchest écartement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-frontchest-dist-decr",
+     "pos": "torso/measure-frontchest-dist-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.torso-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-scale-vert-decr",
+     "pos": "torso/torso-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.measure-bust-circ-decr-incr",
+     "label": "Tour de poitrine circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/measure-bust-circ-decr",
+     "pos": "torso/measure-bust-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "torso.torso-trans-in-out",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "torso/torso-trans-in",
+     "pos": "torso/torso-trans-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "breast",
+   "label": "Poitrine",
+   "face": false,
+   "sliders": [
+    {
+     "id": "breast.breast-point-decr-incr",
+     "label": "Pointe",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "breast/breast-point-decr",
+     "pos": "breast/breast-point-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "breast.nipple-point-decr-incr",
+     "label": "Pointe du mamelon",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "breast/nipple-point-decr",
+     "pos": "breast/nipple-point-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "breast.nipple-size-decr-incr",
+     "label": "Taille du mamelon",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "breast/nipple-size-decr",
+     "pos": "breast/nipple-size-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "breast.breast-dist-decr-incr",
+     "label": "Écartement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "breast/breast-dist-decr",
+     "pos": "breast/breast-dist-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "breast.breast-volume-vert-down-up",
+     "label": "Volume (vertical)",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "breast/breast-volume-vert-down",
+     "pos": "breast/breast-volume-vert-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "breast.breast-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "breast/breast-trans-down",
+     "pos": "breast/breast-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stomach",
+   "label": "Ventre",
+   "face": false,
+   "sliders": [
+    {
+     "id": "stomach.stomach-pregnant-decr-incr",
+     "label": "Grossesse",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "stomach/stomach-pregnant-decr",
+     "pos": "stomach/stomach-pregnant-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "stomach.stomach-navel-in-out",
+     "label": "Nombril",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "stomach/stomach-navel-in",
+     "pos": "stomach/stomach-navel-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "stomach.stomach-navel-down-up",
+     "label": "Nombril",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "stomach/stomach-navel-down",
+     "pos": "stomach/stomach-navel-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "stomach.stomach-tone-decr-incr",
+     "label": "Tonus",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "stomach/stomach-tone-decr",
+     "pos": "stomach/stomach-tone-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hip",
+   "label": "Hanches",
+   "face": false,
+   "sliders": [
+    {
+     "id": "hip.hip-trans-in-out",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-trans-in",
+     "pos": "hip/hip-trans-out",
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "hip.hip-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-scale-horiz-decr",
+     "pos": "hip/hip-scale-horiz-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hip.hip-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-scale-depth-decr",
+     "pos": "hip/hip-scale-depth-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hip.hip-waist-down-up",
+     "label": "Taille",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-waist-down",
+     "pos": "hip/hip-waist-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "hip.hip-trans-backward-forward",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-trans-backward",
+     "pos": "hip/hip-trans-forward",
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "hip.hip-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-scale-vert-decr",
+     "pos": "hip/hip-scale-vert-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hip.hip-trans-down-up",
+     "label": "Position",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hip/hip-trans-down",
+     "pos": "hip/hip-trans-up",
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buttocks",
+   "label": "Fessier",
+   "face": false,
+   "sliders": [
+    {
+     "id": "buttocks.buttocks-volume-decr-incr",
+     "label": "Volume",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "buttocks/buttocks-volume-decr",
+     "pos": "buttocks/buttocks-volume-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pelvis",
+   "label": "Bassin",
+   "face": false,
+   "sliders": [
+    {
+     "id": "pelvis.bulge-decr-incr",
+     "label": "Bombement",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "pelvis/bulge-decr",
+     "pos": "pelvis/bulge-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "pelvis.pelvis-tone-decr-incr",
+     "label": "Tonus",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "pelvis/pelvis-tone-decr",
+     "pos": "pelvis/pelvis-tone-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arms",
+   "label": "Bras",
+   "face": false,
+   "sliders": [
+    {
+     "id": "arms.lowerarm-scale-depth-decr-incr",
+     "label": "Avant-bras : profondeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-lowerarm-scale-depth-decr",
+      "right": "arms/r-lowerarm-scale-depth-decr"
+     },
+     "pos": {
+      "left": "arms/l-lowerarm-scale-depth-incr",
+      "right": "arms/r-lowerarm-scale-depth-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.upperarm-scale-horiz-decr-incr",
+     "label": "Bras : largeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-upperarm-scale-horiz-decr",
+      "right": "arms/r-upperarm-scale-horiz-decr"
+     },
+     "pos": {
+      "left": "arms/l-upperarm-scale-horiz-incr",
+      "right": "arms/r-upperarm-scale-horiz-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.upperarm-fat-decr-incr",
+     "label": "Bras : graisse",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-upperarm-fat-decr",
+      "right": "arms/r-upperarm-fat-decr"
+     },
+     "pos": {
+      "left": "arms/l-upperarm-fat-incr",
+      "right": "arms/r-upperarm-fat-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.measure-upperarm-length-decr-incr",
+     "label": "Bras : longueur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "arms/measure-upperarm-length-decr",
+     "pos": "arms/measure-upperarm-length-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.lowerarm-fat-decr-incr",
+     "label": "Avant-bras : graisse",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-lowerarm-fat-decr",
+      "right": "arms/r-lowerarm-fat-decr"
+     },
+     "pos": {
+      "left": "arms/l-lowerarm-fat-incr",
+      "right": "arms/r-lowerarm-fat-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.lowerarm-scale-horiz-decr-incr",
+     "label": "Avant-bras : largeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-lowerarm-scale-horiz-decr",
+      "right": "arms/r-lowerarm-scale-horiz-decr"
+     },
+     "pos": {
+      "left": "arms/l-lowerarm-scale-horiz-incr",
+      "right": "arms/r-lowerarm-scale-horiz-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.lowerarm-muscle-decr-incr",
+     "label": "Avant-bras : muscle",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-lowerarm-muscle-decr",
+      "right": "arms/r-lowerarm-muscle-decr"
+     },
+     "pos": {
+      "left": "arms/l-lowerarm-muscle-incr",
+      "right": "arms/r-lowerarm-muscle-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.upperarm-shoulder-muscle-decr-incr",
+     "label": "Bras : épaules muscle",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-upperarm-shoulder-muscle-decr",
+      "right": "arms/r-upperarm-shoulder-muscle-decr"
+     },
+     "pos": {
+      "left": "arms/l-upperarm-shoulder-muscle-incr",
+      "right": "arms/r-upperarm-shoulder-muscle-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.measure-upperarm-circ-decr-incr",
+     "label": "Bras : circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "arms/measure-upperarm-circ-decr",
+     "pos": "arms/measure-upperarm-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.upperarm-scale-depth-decr-incr",
+     "label": "Bras : profondeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-upperarm-scale-depth-decr",
+      "right": "arms/r-upperarm-scale-depth-decr"
+     },
+     "pos": {
+      "left": "arms/l-upperarm-scale-depth-incr",
+      "right": "arms/r-upperarm-scale-depth-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.lowerarm-scale-vert-decr-incr",
+     "label": "Avant-bras : hauteur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-lowerarm-scale-vert-decr",
+      "right": "arms/r-lowerarm-scale-vert-decr"
+     },
+     "pos": {
+      "left": "arms/l-lowerarm-scale-vert-incr",
+      "right": "arms/r-lowerarm-scale-vert-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.measure-lowerarm-length-decr-incr",
+     "label": "Avant-bras : longueur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "arms/measure-lowerarm-length-decr",
+     "pos": "arms/measure-lowerarm-length-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.upperarm-muscle-decr-incr",
+     "label": "Bras : muscle",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-upperarm-muscle-decr",
+      "right": "arms/r-upperarm-muscle-decr"
+     },
+     "pos": {
+      "left": "arms/l-upperarm-muscle-incr",
+      "right": "arms/r-upperarm-muscle-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "arms.upperarm-scale-vert-decr-incr",
+     "label": "Bras : hauteur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "arms/l-upperarm-scale-vert-decr",
+      "right": "arms/r-upperarm-scale-vert-decr"
+     },
+     "pos": {
+      "left": "arms/l-upperarm-scale-vert-incr",
+      "right": "arms/r-upperarm-scale-vert-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "label": "Mains",
+   "face": false,
+   "sliders": [
+    {
+     "id": "hands.hand-trans-in-out",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "hands/l-hand-trans-in",
+      "right": "hands/r-hand-trans-in"
+     },
+     "pos": {
+      "left": "hands/l-hand-trans-out",
+      "right": "hands/r-hand-trans-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "hands.hand-fingers-length-decr-incr",
+     "label": "Doigts longueur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "hands/l-hand-fingers-length-decr",
+      "right": "hands/r-hand-fingers-length-decr"
+     },
+     "pos": {
+      "left": "hands/l-hand-fingers-length-incr",
+      "right": "hands/r-hand-fingers-length-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hands.hand-scale-decr-incr",
+     "label": "Taille",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "hands/l-hand-scale-decr",
+      "right": "hands/r-hand-scale-decr"
+     },
+     "pos": {
+      "left": "hands/l-hand-scale-incr",
+      "right": "hands/r-hand-scale-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hands.hand-fingers-diameter-decr-incr",
+     "label": "Doigts diamètre",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "hands/l-hand-fingers-diameter-decr",
+      "right": "hands/r-hand-fingers-diameter-decr"
+     },
+     "pos": {
+      "left": "hands/l-hand-fingers-diameter-incr",
+      "right": "hands/r-hand-fingers-diameter-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hands.hand-fingers-distance-decr-incr",
+     "label": "Doigts écartement",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "hands/l-hand-fingers-distance-decr",
+      "right": "hands/r-hand-fingers-distance-decr"
+     },
+     "pos": {
+      "left": "hands/l-hand-fingers-distance-incr",
+      "right": "hands/r-hand-fingers-distance-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "hands.measure-wrist-circ-decr-incr",
+     "label": "Poignet circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "hands/measure-wrist-circ-decr",
+     "pos": "hands/measure-wrist-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "legs",
+   "label": "Jambes",
+   "face": false,
+   "sliders": [
+    {
+     "id": "legs.measure-calf-circ-decr-incr",
+     "label": "Mollet circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/measure-calf-circ-decr",
+     "pos": "legs/measure-calf-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.measure-lowerleg-height-decr-incr",
+     "label": "Mollet : hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/measure-lowerleg-height-decr",
+     "pos": "legs/measure-lowerleg-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.upperleg-fat-decr-incr",
+     "label": "Cuisse : graisse",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-upperleg-fat-decr",
+      "right": "legs/r-upperleg-fat-decr"
+     },
+     "pos": {
+      "left": "legs/l-upperleg-fat-incr",
+      "right": "legs/r-upperleg-fat-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.lowerleg-muscle-decr-incr",
+     "label": "Mollet : muscle",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-lowerleg-muscle-decr",
+      "right": "legs/r-lowerleg-muscle-decr"
+     },
+     "pos": {
+      "left": "legs/l-lowerleg-muscle-incr",
+      "right": "legs/r-lowerleg-muscle-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.leg-valgus-decr-incr",
+     "label": "Genoux (valgus)",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-leg-valgus-decr",
+      "right": "legs/r-leg-valgus-decr"
+     },
+     "pos": {
+      "left": "legs/l-leg-valgus-incr",
+      "right": "legs/r-leg-valgus-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.lowerleg-scale-depth-decr-incr",
+     "label": "Mollet : profondeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-lowerleg-scale-depth-decr",
+      "right": "legs/r-lowerleg-scale-depth-decr"
+     },
+     "pos": {
+      "left": "legs/l-lowerleg-scale-depth-incr",
+      "right": "legs/r-lowerleg-scale-depth-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.lowerleg-scale-vert-decr-incr",
+     "label": "Mollet : hauteur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-lowerleg-scale-vert-decr",
+      "right": "legs/r-lowerleg-scale-vert-decr"
+     },
+     "pos": {
+      "left": "legs/l-lowerleg-scale-vert-incr",
+      "right": "legs/r-lowerleg-scale-vert-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.upperleg-scale-depth-decr-incr",
+     "label": "Cuisse : profondeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-upperleg-scale-depth-decr",
+      "right": "legs/r-upperleg-scale-depth-decr"
+     },
+     "pos": {
+      "left": "legs/l-upperleg-scale-depth-incr",
+      "right": "legs/r-upperleg-scale-depth-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.upperleg-scale-horiz-decr-incr",
+     "label": "Cuisse : largeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-upperleg-scale-horiz-decr",
+      "right": "legs/r-upperleg-scale-horiz-decr"
+     },
+     "pos": {
+      "left": "legs/l-upperleg-scale-horiz-incr",
+      "right": "legs/r-upperleg-scale-horiz-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.upperlegs-height-decr-incr",
+     "label": "Cuisses : hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/upperlegs-height-decr",
+     "pos": "legs/upperlegs-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.lowerleg-fat-decr-incr",
+     "label": "Mollet : graisse",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-lowerleg-fat-decr",
+      "right": "legs/r-lowerleg-fat-decr"
+     },
+     "pos": {
+      "left": "legs/l-lowerleg-fat-incr",
+      "right": "legs/r-lowerleg-fat-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.lowerleg-scale-horiz-decr-incr",
+     "label": "Mollet : largeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-lowerleg-scale-horiz-decr",
+      "right": "legs/r-lowerleg-scale-horiz-decr"
+     },
+     "pos": {
+      "left": "legs/l-lowerleg-scale-horiz-incr",
+      "right": "legs/r-lowerleg-scale-horiz-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.lowerlegs-height-decr-incr",
+     "label": "Mollets hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/lowerlegs-height-decr",
+     "pos": "legs/lowerlegs-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.measure-upperleg-height-decr-incr",
+     "label": "Cuisse : hauteur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/measure-upperleg-height-decr",
+     "pos": "legs/measure-upperleg-height-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.upperleg-muscle-decr-incr",
+     "label": "Cuisse : muscle",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-upperleg-muscle-decr",
+      "right": "legs/r-upperleg-muscle-decr"
+     },
+     "pos": {
+      "left": "legs/l-upperleg-muscle-incr",
+      "right": "legs/r-upperleg-muscle-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.measure-knee-circ-decr-incr",
+     "label": "Genou circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/measure-knee-circ-decr",
+     "pos": "legs/measure-knee-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.measure-thigh-circ-decr-incr",
+     "label": "Cuisse circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "legs/measure-thigh-circ-decr",
+     "pos": "legs/measure-thigh-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "legs.upperleg-scale-vert-decr-incr",
+     "label": "Cuisse : hauteur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "legs/l-upperleg-scale-vert-decr",
+      "right": "legs/r-upperleg-scale-vert-decr"
+     },
+     "pos": {
+      "left": "legs/l-upperleg-scale-vert-incr",
+      "right": "legs/r-upperleg-scale-vert-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feet",
+   "label": "Pieds",
+   "face": false,
+   "sliders": [
+    {
+     "id": "feet.foot-scale-horiz-decr-incr",
+     "label": "Largeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-scale-horiz-decr",
+      "right": "feet/r-foot-scale-horiz-decr"
+     },
+     "pos": {
+      "left": "feet/l-foot-scale-horiz-incr",
+      "right": "feet/r-foot-scale-horiz-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "feet.foot-trans-in-out",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-trans-in",
+      "right": "feet/r-foot-trans-in"
+     },
+     "pos": {
+      "left": "feet/l-foot-trans-out",
+      "right": "feet/r-foot-trans-out"
+     },
+     "poles": [
+      "intérieur",
+      "extérieur"
+     ]
+    },
+    {
+     "id": "feet.foot-scale-vert-decr-incr",
+     "label": "Hauteur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-scale-vert-decr",
+      "right": "feet/r-foot-scale-vert-decr"
+     },
+     "pos": {
+      "left": "feet/l-foot-scale-vert-incr",
+      "right": "feet/r-foot-scale-vert-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "feet.foot-trans-backward-forward",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-trans-backward",
+      "right": "feet/r-foot-trans-backward"
+     },
+     "pos": {
+      "left": "feet/l-foot-trans-forward",
+      "right": "feet/r-foot-trans-forward"
+     },
+     "poles": [
+      "arrière",
+      "avant"
+     ]
+    },
+    {
+     "id": "feet.foot-scale-depth-decr-incr",
+     "label": "Profondeur",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-scale-depth-decr",
+      "right": "feet/r-foot-scale-depth-decr"
+     },
+     "pos": {
+      "left": "feet/l-foot-scale-depth-incr",
+      "right": "feet/r-foot-scale-depth-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "feet.foot-scale-decr-incr",
+     "label": "Taille",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-scale-decr",
+      "right": "feet/r-foot-scale-decr"
+     },
+     "pos": {
+      "left": "feet/l-foot-scale-incr",
+      "right": "feet/r-foot-scale-incr"
+     },
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "feet.foot-trans-down-up",
+     "label": "Position",
+     "kind": "sided",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": {
+      "left": "feet/l-foot-trans-down",
+      "right": "feet/r-foot-trans-down"
+     },
+     "pos": {
+      "left": "feet/l-foot-trans-up",
+      "right": "feet/r-foot-trans-up"
+     },
+     "poles": [
+      "bas",
+      "haut"
+     ]
+    },
+    {
+     "id": "feet.measure-ankle-circ-decr-incr",
+     "label": "Cheville circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "feet/measure-ankle-circ-decr",
+     "pos": "feet/measure-ankle-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "genitals",
+   "label": "Entrejambe",
+   "face": false,
+   "sliders": [
+    {
+     "id": "genitals.penis-length-decr-incr",
+     "label": "Pénis longueur",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "genitals/penis-length-decr",
+     "pos": "genitals/penis-length-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "genitals.penis-testicles-decr-incr",
+     "label": "Pénis testicules",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "genitals/penis-testicles-decr",
+     "pos": "genitals/penis-testicles-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    },
+    {
+     "id": "genitals.penis-circ-decr-incr",
+     "label": "Pénis circonférence",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "genitals/penis-circ-decr",
+     "pos": "genitals/penis-circ-incr",
+     "poles": [
+      "−",
+      "+"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asym",
+   "label": "Asymétries",
+   "face": false,
+   "sliders": [
+    {
+     "id": "asym.asym-brown-1-l-r",
+     "label": "Sourcil 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-brown-1-l",
+     "pos": "asym/asym-brown-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-brown-2-l-r",
+     "label": "Sourcil 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-brown-2-l",
+     "pos": "asym/asym-brown-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-cheek-1-l-r",
+     "label": "Joue 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-cheek-1-l",
+     "pos": "asym/asym-cheek-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-cheek-2-l-r",
+     "label": "Joue 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-cheek-2-l",
+     "pos": "asym/asym-cheek-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-ear-1-l-r",
+     "label": "Oreille 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-ear-1-l",
+     "pos": "asym/asym-ear-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-ear-2-l-r",
+     "label": "Oreille 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-ear-2-l",
+     "pos": "asym/asym-ear-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-ear-3-l-r",
+     "label": "Oreille 3",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-ear-3-l",
+     "pos": "asym/asym-ear-3-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-ear-4-l-r",
+     "label": "Oreille 4",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-ear-4-l",
+     "pos": "asym/asym-ear-4-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-1-l-r",
+     "label": "Œil 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-1-l",
+     "pos": "asym/asym-eye-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-2-l-r",
+     "label": "Œil 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-2-l",
+     "pos": "asym/asym-eye-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-3-l-r",
+     "label": "Œil 3",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-3-l",
+     "pos": "asym/asym-eye-3-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-4-l-r",
+     "label": "Œil 4",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-4-l",
+     "pos": "asym/asym-eye-4-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-5-l-r",
+     "label": "Œil 5",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-5-l",
+     "pos": "asym/asym-eye-5-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-6-l-r",
+     "label": "Œil 6",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-6-l",
+     "pos": "asym/asym-eye-6-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-7-l-r",
+     "label": "Œil 7",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-7-l",
+     "pos": "asym/asym-eye-7-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-eye-8-l-r",
+     "label": "Œil 8",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-eye-8-l",
+     "pos": "asym/asym-eye-8-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-jaw-1-l-r",
+     "label": "Mâchoire 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-jaw-1-l",
+     "pos": "asym/asym-jaw-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-jaw-2-l-r",
+     "label": "Mâchoire 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-jaw-2-l",
+     "pos": "asym/asym-jaw-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-jaw-3-l-r",
+     "label": "Mâchoire 3",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-jaw-3-l",
+     "pos": "asym/asym-jaw-3-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-mouth-1-l-r",
+     "label": "Bouche 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-mouth-1-l",
+     "pos": "asym/asym-mouth-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-mouth-2-l-r",
+     "label": "Bouche 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-mouth-2-l",
+     "pos": "asym/asym-mouth-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-nose-1-l-r",
+     "label": "Nez 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-nose-1-l",
+     "pos": "asym/asym-nose-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-nose-2-l-r",
+     "label": "Nez 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-nose-2-l",
+     "pos": "asym/asym-nose-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-nose-3-l-r",
+     "label": "Nez 3",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-nose-3-l",
+     "pos": "asym/asym-nose-3-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-nose-4-l-r",
+     "label": "Nez 4",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-nose-4-l",
+     "pos": "asym/asym-nose-4-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-temple-1-l-r",
+     "label": "Tempes 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-temple-1-l",
+     "pos": "asym/asym-temple-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-temple-2-l-r",
+     "label": "Tempes 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-temple-2-l",
+     "pos": "asym/asym-temple-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-top-1-l-r",
+     "label": "Sommet 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-top-1-l",
+     "pos": "asym/asym-top-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asym-top-2-l-r",
+     "label": "Sommet 2",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asym-top-2-l",
+     "pos": "asym/asym-top-2-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asymm-breast-1-l-r",
+     "label": "Asymm poitrine 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asymm-breast-1-l",
+     "pos": "asym/asymm-breast-1-r",
+     "poles": null
+    },
+    {
+     "id": "asym.asymm-trunk-1-l-r",
+     "label": "Asymm trunk 1",
+     "kind": "simple",
+     "min": -1,
+     "max": 1,
+     "default": 0,
+     "neg": "asym/asymm-trunk-1-l",
+     "pos": "asym/asymm-trunk-1-r",
+     "poles": null
+    }
+   ]
+  }
+ ]
+}

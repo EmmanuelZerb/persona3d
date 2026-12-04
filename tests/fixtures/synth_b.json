@@ -1,0 +1,28 @@
+{
+  "macro": {
+    "gender": 0.0,
+    "age": 0.4,
+    "muscle": 0.5,
+    "weight": 0.45,
+    "proportions": 0.5,
+    "height": 0.5,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "caucasian": 0.0,
+      "asian": 1.0,
+      "african": 0.0
+    }
+  },
+  "targets": {
+    "eyes/l-eye-scale-incr": 0.6,
+    "eyes/r-eye-scale-incr": 0.6,
+    "mouth/mouth-scale-horiz-incr": 0.5,
+    "head/head-oval": 0.6,
+    "nose/nose-scale-vert-decr": 0.3,
+    "chin/chin-width-decr": 0.4
+  },
+  "skin": "middleage_asian_female",
+  "eyes": "deepblue",
+  "note": "visage synth\u00e9tique MakeHuman CC0, aucune vraie personne"
+}
