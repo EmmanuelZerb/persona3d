@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { readText, parseObj, parseTarget, parseMhclo, parseMhmat, parseMirror, listFiles, writePack } from './mpfb-formats.mjs';
+import { readText, parseObj, parseTarget, parseMhclo, parseMhmat, parseMirror, listFiles, writePack, readPackIndex } from './mpfb-formats.mjs';
 import { deriveLandmarks } from './landmarks-hm08.mjs';
 import { buildSliderCatalog } from './slider-catalog.mjs';
 
@@ -28,7 +28,7 @@ const TEX_SIZE = 2048;
 
 const log = (...a) => console.log('[convert]', ...a);
 fs.mkdirSync(OUT, { recursive: true });
-for (const d of ['rigs', 'proxies', 'skins', 'textures']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+for (const d of ['rigs', 'proxies', 'skins', 'textures', 'thumbs']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 
 // ------------------------------------------------------------------ 1. maillage de base
 log('maillage de base');
@@ -196,29 +196,80 @@ for (const rigName of ['game_engine', 'default_no_toes']) {
   fs.writeFileSync(path.join(OUT, 'rigs', rigName + '.json'), JSON.stringify({ name: rigName, license: 'CC0', source: 'MakeHuman / MPFB', bones, weights }));
 }
 
-// ------------------------------------------------------------------ 6. proxys : yeux, sourcils, cils
-log('yeux, sourcils, cils');
-function convertTexture(src, dstName, size) {
-  const dst = path.join(OUT, 'textures', dstName);
-  if (fs.existsSync(dst)) return dstName;
-  const args = ['-s', 'format', dstName.endsWith('.jpg') ? 'jpeg' : 'png'];
-  if (dstName.endsWith('.jpg')) args.push('-s', 'formatOptions', '88');
+// ------------------------------------------------------------------ 6. proxys : yeux, sourcils, cils, vêtements, cheveux, accessoires
+log('proxys');
+const packIndex = readPackIndex(path.join(PACKS, 'packs'));
+const CC0_HEADER = /explicitly released as CC0|license:?\s*CC-?0/i;
+/** Licence et auteur d'un actif : d'abord l'index des packs communautaires MPFB, sinon l'en-tête du fichier. */
+function licenseOf(id, file) {
+  const meta = packIndex[id];
+  if (meta?.license) return { license: meta.license, author: meta.author === 'makehuman_system' ? 'MakeHuman' : meta.author, source: meta.source || '' };
+  if (CC0_HEADER.test(readText(file).slice(0, 3000))) return { license: 'CC0', author: 'MakeHuman', source: '' };
+  return { license: 'inconnue', author: '', source: '' };
+}
+function imageInfo(src) {
+  const out = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'hasAlpha', src], { encoding: 'utf8' });
+  return { width: +(/pixelWidth: (\d+)/.exec(out)?.[1] ?? 0), hasAlpha: /hasAlpha: yes/.test(out) };
+}
+/** Recompression d'une image avec sips : PNG (alpha) ou JPEG, bord max `size`. Renvoie le chemin relatif à resources/. */
+function convertTexture(src, rel, size, quality = 85) {
+  const dst = path.join(OUT, rel);
+  if (fs.existsSync(dst)) return rel;
+  const args = ['-s', 'format', rel.endsWith('.jpg') ? 'jpeg' : 'png'];
+  if (rel.endsWith('.jpg')) args.push('-s', 'formatOptions', String(quality));
   if (size) args.push('-Z', String(size));
   execFileSync('sips', [...args, src, '--out', dst], { stdio: 'ignore' });
-  return dstName;
+  return rel;
 }
-function convertProxy(kind, dir, outName, { material, textureKey = 'diffuseTexture', alpha = true } = {}) {
+const credits = []; // { kind, id, label, author, license, source }
+
+/**
+ * Convertit un proxy .mhclo (+ .obj, .mhmat) en resources/proxies/<id>.p3d[.gz] et ses textures.
+ * Renvoie la fiche pour assets.json. Les textures gardent leur nom « <kind>_<base>.png » pour les yeux/sourcils/cils (v1),
+ * et prennent « <kind>_<id>.<png|jpg> » pour les vêtements et cheveux.
+ */
+function convertProxy(kind, dir, id, { material, textureKey = 'diffuseTexture', alpha, gz = false, texSize = 1024, label, category, altMaterials = false, legacyTextureName = false } = {}) {
   const mhcloFile = listFiles(dir, '.mhclo')[0] || listFiles(dir, '.proxy')[0];
   const mhclo = parseMhclo(readText(mhcloFile));
   const mesh = parseObj(readText(path.join(dir, mhclo.obj_file)));
-  const matFile = material || (mhclo.material ? path.resolve(dir, mhclo.material) : null);
+  const matFile = material || (mhclo.material ? path.resolve(dir, mhclo.material) : listFiles(dir, '.mhmat')[0] || null); // sans ligne « material » : l'unique .mhmat du dossier
   const mat = matFile && fs.existsSync(matFile) ? parseMhmat(readText(matFile)) : {};
+  const lic = licenseOf(id, mhcloFile);
   let texture = null;
+  let useAlpha = alpha;
   if (mat[textureKey]) {
     const texSrc = path.resolve(path.dirname(matFile), mat[textureKey]);
-    if (fs.existsSync(texSrc)) texture = convertTexture(texSrc, `${kind}_${path.basename(texSrc, path.extname(texSrc))}.png`, 1024);
+    if (fs.existsSync(texSrc)) {
+      const info = imageInfo(texSrc);
+      if (useAlpha === undefined) useAlpha = mat.transparent === 'True' || (mat.transparent === undefined && info.hasAlpha);
+      const name = legacyTextureName ? `${kind}_${path.basename(texSrc, path.extname(texSrc))}.png` : `${kind}_${id}.${useAlpha ? 'png' : 'jpg'}`;
+      texture = convertTexture(texSrc, 'textures/' + name, texSize);
+    }
   }
-  // triangulation (les proxys mélangent quads et triangles)
+  useAlpha = !!useAlpha;
+  // matières alternatives (sous-dossiers avec un .mhmat) : même maillage, autre texture ; pour les textures à alpha
+  // (cheveux), la couleur est stockée en JPEG et l'alpha repris de la texture de base (même découpe UV)
+  const materials = [];
+  if (altMaterials) {
+    for (const sub of fs.readdirSync(dir).sort()) {
+      const sdir = path.join(dir, sub);
+      if (!fs.statSync(sdir).isDirectory()) continue;
+      const smat = listFiles(sdir, '.mhmat')[0];
+      if (!smat) continue;
+      const m = parseMhmat(readText(smat));
+      if (!m.diffuseTexture) continue;
+      const src = path.resolve(sdir, m.diffuseTexture);
+      if (!fs.existsSync(src)) continue;
+      const slic = licenseOf(sub, smat);
+      if (slic.license !== 'CC0') { log('  matière ignorée (licence', slic.license + ') :', sub); continue; }
+      const tex = convertTexture(src, `textures/${kind}_${id}__${sub}.jpg`, texSize);
+      const thumbSrc = listFiles(sdir, '.thumb')[0];
+      const thumb = thumbSrc ? convertTexture(thumbSrc, `thumbs/${sub}.png`, 128) : null;
+      materials.push({ id: sub, label: materialLabel(sub, id), texture: tex, alphaFrom: useAlpha ? texture : null, thumb, author: slic.author, license: slic.license });
+      credits.push({ kind: 'matière', id: sub, label: `${label ?? id} · ${materialLabel(sub, id)}`, ...slic });
+    }
+  }
+  // triangulation (les proxys mélangent quads, triangles et polygones)
   const tris = [];
   const triUv = [];
   for (const f of mesh.faces) {
@@ -231,54 +282,152 @@ function convertProxy(kind, dir, outName, { material, textureKey = 'diffuseTextu
   const refW = new Float32Array(mhclo.refs.length * 3);
   const refD = new Float32Array(mhclo.refs.length * 3);
   mhclo.refs.forEach((r, i) => { refs.set(r.v, i * 3); refW.set(r.w, i * 3); refD.set(r.d, i * 3); });
-  if (mhclo.refs.length !== mesh.positions.length / 3) log('  attention :', outName, 'refs', mhclo.refs.length, '≠ sommets', mesh.positions.length / 3);
-  writePack(path.join(OUT, 'proxies', outName + '.p3d'), {
-    kind, name: mhclo.name || outName, uuid: mhclo.uuid, license: 'CC0', tags: mhclo.tags, scale: mhclo.scale, zDepth: mhclo.zDepth,
-    deleteVerts: mhclo.deleteVerts, texture, alpha, material: { diffuseColor: mat.diffuseColor, backfaceCull: mat.backfaceCull !== 'False' },
+  if (mhclo.refs.length !== mesh.positions.length / 3) log('  attention :', id, 'refs', mhclo.refs.length, '≠ sommets', mesh.positions.length / 3);
+  const thumbSrc = listFiles(dir, '.thumb')[0];
+  const thumb = thumbSrc ? convertTexture(thumbSrc, `thumbs/${id}.png`, 128) : null;
+  const file = `proxies/${id}.p3d${gz ? '.gz' : ''}`;
+  const meta = {
+    kind, id, name: mhclo.name || id, label: label ?? mhclo.name ?? id, category: category ?? kind, uuid: mhclo.uuid, license: lic.license, author: lic.author, source: lic.source,
+    tags: mhclo.tags, scale: mhclo.scale, zDepth: mhclo.zDepth, deleteVerts: gz ? [] : mhclo.deleteVerts, deleteCount: mhclo.deleteVerts.length,
+    texture: texture ? texture.replace(/^textures\//, '') : null, alpha: useAlpha, thumb,
+    material: { diffuseColor: mat.diffuseColor, backfaceCull: mat.backfaceCull !== 'False' }, materials,
     vertexCount: mesh.positions.length / 3, triangleCount: tris.length / 3
-  }, { positions: Float32Array.from(mesh.positions), triangles: Uint32Array.from(tris), triUv: Float32Array.from(triUv), refs, refWeights: refW, refOffsets: refD });
-  return outName;
+  };
+  const sections = { positions: Float32Array.from(mesh.positions), triangles: Uint32Array.from(tris), triUv: Float32Array.from(triUv), refs, refWeights: refW, refOffsets: refD };
+  if (gz) sections.deleteVerts = Uint32Array.from(mhclo.deleteVerts); // en section binaire pour les vêtements (jusqu'à plusieurs milliers d'indices)
+  writePack(path.join(OUT, file), meta, sections);
+  credits.push({ kind, id, label: meta.label, ...lic });
+  return { id, label: meta.label, category: meta.category, file, texture, alpha: useAlpha, thumb, zDepth: mhclo.zDepth, tags: mhclo.tags, deleteCount: mhclo.deleteVerts.length, vertexCount: meta.vertexCount, license: lic.license, author: lic.author, materials };
 }
+
+// --- yeux, sourcils, cils (v1)
 const proxies = { eyes: [], eyebrows: [], eyelashes: [] };
-proxies.eyes.push(convertProxy('eyes', path.join(PACKS, 'eyes/low-poly'), 'eyes_low-poly', { material: path.join(PACKS, 'eyes/materials/brown.mhmat') }));
+proxies.eyes.push(convertProxy('eyes', path.join(PACKS, 'eyes/low-poly'), 'eyes_low-poly', { material: path.join(PACKS, 'eyes/materials/brown.mhmat'), alpha: false, legacyTextureName: true }).id);
 const eyeMaterials = {};
 for (const c of EYE_COLORS) {
   const src = path.join(PACKS, 'eyes/materials', c + '_eye.png');
-  if (fs.existsSync(src)) eyeMaterials[c] = convertTexture(src, `eye_${c}.png`, 512);
+  if (fs.existsSync(src)) eyeMaterials[c] = convertTexture(src, `textures/eye_${c}.png`, 512).replace(/^textures\//, '');
 }
 for (const d of fs.readdirSync(path.join(PACKS, 'eyebrows')).sort()) {
   const dir = path.join(PACKS, 'eyebrows', d);
-  if (fs.statSync(dir).isDirectory() && listFiles(dir, '.mhclo').length) proxies.eyebrows.push(convertProxy('eyebrows', dir, d));
+  if (fs.statSync(dir).isDirectory() && listFiles(dir, '.mhclo').length) proxies.eyebrows.push(convertProxy('eyebrows', dir, d, { alpha: true, legacyTextureName: true }).id);
 }
 for (const d of fs.readdirSync(path.join(PACKS, 'eyelashes')).sort()) {
   const dir = path.join(PACKS, 'eyelashes', d);
-  if (fs.statSync(dir).isDirectory() && listFiles(dir, '.mhclo').length) proxies.eyelashes.push(convertProxy('eyelashes', dir, d));
+  if (fs.statSync(dir).isDirectory() && listFiles(dir, '.mhclo').length) proxies.eyelashes.push(convertProxy('eyelashes', dir, d, { alpha: true, legacyTextureName: true }).id);
 }
 
-// ------------------------------------------------------------------ 7. peaux
+// --- vêtements, chaussures, chapeaux, lunettes (v2)
+log('vêtements et accessoires');
+const CLOTHES_LABELS = {
+  male_casualsuit01: 'Tenue décontractée homme 1', male_casualsuit02: 'Tenue décontractée homme 2', male_casualsuit03: 'Tenue décontractée homme 3',
+  male_casualsuit04: 'Tenue décontractée homme 4', male_casualsuit05: 'Tenue décontractée homme 5', male_casualsuit06: 'Tenue décontractée homme 6',
+  male_elegantsuit01: 'Costume homme', male_worksuit01: 'Bleu de travail',
+  female_casualsuit01: 'Tenue décontractée femme 1', female_casualsuit02: 'Tenue décontractée femme 2', female_elegantsuit01: 'Tailleur femme', female_sportsuit01: 'Tenue de sport femme',
+  shoes01: 'Chaussures 1', shoes02: 'Chaussures 2', shoes03: 'Chaussures 3', shoes04: 'Chaussures 4', shoes05: 'Chaussures 5', shoes06: 'Chaussures 6',
+  fedora01: 'Fedora', fedora_cocked: 'Fedora incliné', aethelraed_unraed_cloche_hat: 'Chapeau cloche', grinsegold_uncle_joshis_hat: 'Chapeau de brousse',
+  joepal_xmas_cap: 'Bonnet de Noël', jujube_newsboy_cap: 'Casquette gavroche',
+  culturalibre_doc_ock_glasses: 'Lunettes rondes (Doc Ock)', ews_3d_glasses: 'Lunettes 3D', frankyaye_glasses_library_male: 'Lunettes de lecture',
+  kwnet_at_optical_glasses: 'Lunettes de vue', spamrakuen_sagerfrogs_glasses_01: 'Lunettes Sagerfrog 1', spamrakuen_sagerfrogs_glasses_02: 'Lunettes Sagerfrog 2',
+  spamrakuen_sagerfrogs_glasses_03: 'Lunettes Sagerfrog 3', spamrakuen_sagerfrogs_glasses_04: 'Lunettes Sagerfrog 4', spamrakuen_tbm_glasses_frames_01: 'Montures fines',
+  toigo_round_glasses_leopard: 'Lunettes rondes léopard'
+};
+const HAIR_LABELS = { afro01: 'Afro', bob01: 'Carré 1', bob02: 'Carré 2', braid01: 'Tresse', long01: 'Longs', ponytail01: 'Queue de cheval', short01: 'Courts 1', short02: 'Courts 2', short03: 'Courts 3', short04: 'Courts 4' };
+const CLOTHES_SKIP = new Set(['toigo_maga_hat', 'jujube_bag_on_head']); // slogan politique / masque : hors sujet pour l'outil
+const MATERIAL_LABELS = {
+  toigo_male_casual_suit_01_khaki: 'kaki', toigo_male_casual_suit_01_purple_shirt: 'chemise violette', toigo_male_casual_suit_01_purple_shirt_with_black_jeans: 'chemise violette, jean noir',
+  toigo_male_casual_suit_01_red_shirt_with_black_jeans: 'chemise rouge, jean noir', toigo_male_casual_suit_01_teal_shirt_with_black_jeans: 'chemise bleu canard, jean noir',
+  toigo_male_casual_suit_01_white_shirt: 'chemise blanche', toigo_male_casual_suit_01_yellow_shirt: 'chemise jaune',
+  toigo_male_elegant_suit_blue_pinstripe_with_paisley_tie: 'bleu rayé, cravate cachemire', toigo_male_elegant_suit_blue_with_red_striped_tie: 'bleu, cravate rayée rouge',
+  toigo_male_elegant_suit_brown: 'marron', toigo_male_elegant_suit_burgundy: 'bordeaux', toigo_male_elegant_suit_eggplant: 'aubergine', toigo_male_elegant_suit_gray: 'gris',
+  toigo_male_elegant_suit_gray_pinstripe_with_paisley_tie: 'gris rayé, cravate cachemire', toigo_male_elegant_suit_olive: 'olive', toigo_male_elegant_suit_teal: 'bleu canard'
+};
+const COLOR_WORDS = { brown: 'châtain', gray: 'gris', red: 'rouge', green: 'vert', black: 'noir', blond: 'blond', blonde: 'blond', gold: 'doré', golden: 'doré', platinum: 'platine', pink: 'rose', violet: 'violet', ginger: 'roux', ash: 'cendré', fuchsia: 'fuchsia', teal: 'bleu canard', strawberry: 'blond vénitien', auburn: 'auburn', blue: 'bleu', deep: 'profond' };
+function materialLabel(matId, assetId) {
+  if (MATERIAL_LABELS[matId]) return MATERIAL_LABELS[matId];
+  const stem = assetId.replace(/(\D+)(\d+)/, '$1_$2'); // short02 → short_02
+  const words = matId.replace(/^[a-z0-9]+_/, '').replace(stem + '_', '').replace(assetId + '_', '').replace('deep_red', 'rouge profond').split('_').filter(Boolean);
+  const fr = words.map((w) => COLOR_WORDS[w] ?? w);
+  return fr.length ? fr.join(' ') : matId;
+}
+function categoryOf(id, tags) {
+  const t = tags.map((x) => x.toLowerCase());
+  if (id.includes('shoes') || t.includes('shoes')) return 'shoes';
+  if (id.includes('glasses') || t.includes('glasses')) return 'glasses';
+  if (t.includes('hats') || /hat|_cap\b|cap$/.test(id)) return 'hat';
+  return 'clothes';
+}
+const clothes = [];
+for (const d of fs.readdirSync(path.join(PACKS, 'clothes')).sort()) {
+  const dir = path.join(PACKS, 'clothes', d);
+  if (!fs.statSync(dir).isDirectory() || !listFiles(dir, '.mhclo').length || CLOTHES_SKIP.has(d)) continue;
+  const lic = licenseOf(d, listFiles(dir, '.mhclo')[0]);
+  if (lic.license !== 'CC0') { log('  ignoré (licence', lic.license + ') :', d); continue; }
+  const tags = parseMhclo(readText(listFiles(dir, '.mhclo')[0])).tags;
+  const entry = convertProxy('clothes', dir, d, { gz: true, label: CLOTHES_LABELS[d] ?? d, category: categoryOf(d, tags), altMaterials: true });
+  clothes.push(entry);
+  log('  ', entry.category, d, entry.vertexCount, 'sommets,', entry.deleteCount, 'sommets du corps masqués,', entry.materials.length, 'matières alt.');
+}
+log('cheveux');
+const hair = [];
+for (const d of fs.readdirSync(path.join(PACKS, 'hair')).sort()) {
+  const dir = path.join(PACKS, 'hair', d);
+  if (!fs.statSync(dir).isDirectory() || !listFiles(dir, '.mhclo').length) continue;
+  const lic = licenseOf(d, listFiles(dir, '.mhclo')[0]);
+  if (lic.license !== 'CC0') { log('  ignoré (licence', lic.license + ') :', d); continue; }
+  const entry = convertProxy('hair', dir, d, { gz: true, alpha: true, label: HAIR_LABELS[d] ?? d, category: 'hair', altMaterials: true });
+  hair.push(entry);
+  log('  ', d, entry.vertexCount, 'sommets,', entry.materials.length, 'matières alt.');
+}
+
+// ------------------------------------------------------------------ 7. peaux (de base + supplémentaires CC0)
 log('peaux');
+const SKINS_EXTRA = {
+  young_caucasian_female2: 'Jeune · européenne 2', young_caucasian_male2: 'Jeune · européen 2',
+  young_caucasian_female_special_suit: 'Combinaison peinte · femme', young_caucasian_male_special_suit: 'Combinaison peinte · homme',
+  onlytheghosts_young_eurasian_female: 'Jeune · eurasienne', onlytheghosts_middle_aged_eurasian_female: 'Âge moyen · eurasienne',
+  onlytheghosts_old_eurasian_female: 'Âgée · eurasienne', onlytheghosts_old_eurasian_male: 'Âgé · eurasien',
+  toigo_light_skin_female_freckles: 'Jeune · claire, taches de rousseur · femme', toigo_light_skin_female_ginger: 'Jeune · rousse · femme',
+  toigo_light_skin_female_bronze: 'Jeune · bronzée · femme', toigo_light_skin_with_natural_makeup: 'Jeune · maquillage naturel · femme',
+  toigo_light_skin_male_freckles: 'Jeune · claire, taches de rousseur · homme', toigo_light_skin_male_ginger: 'Jeune · roux · homme', toigo_light_skin_male_bronze: 'Jeune · bronzé · homme',
+  darthfurby_caucasian_female: 'Jeune · européenne 3', callharvey3d_midtoned_female: 'Jeune · médium · femme', skalldyrssuppe_creamy_female: 'Jeune · claire crème · femme',
+  'flower-angel_red_head_skin': 'Jeune · rousse 2 · femme', mindfront_aksel_skin: 'Âge moyen · européen 2'
+};
 const skins = [];
-for (const name of SKINS) {
+for (const name of [...SKINS, ...Object.keys(SKINS_EXTRA)]) {
   const dir = path.join(PACKS, 'skins', name);
   const mhmatFile = listFiles(dir, '.mhmat')[0];
   if (!mhmatFile) { log('  peau absente :', name); continue; }
+  const lic = licenseOf(name, mhmatFile);
+  if (lic.license !== 'CC0') { log('  peau ignorée (licence', lic.license + ') :', name); continue; }
   const mat = parseMhmat(readText(mhmatFile));
   const tex = path.join(dir, mat.diffuseTexture);
   if (!fs.existsSync(tex)) { log('  texture absente :', name); continue; }
   const dst = path.join(OUT, 'skins', name + '.jpg');
   if (!fs.existsSync(dst)) execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', '-Z', String(TEX_SIZE), tex, '--out', dst], { stdio: 'ignore' });
-  const [age, origin, sex] = name.split('_');
-  skins.push({ id: name, file: 'skins/' + name + '.jpg', age, origin, sex, license: 'CC0', source: 'MakeHuman' });
+  const [age, origin, sex] = SKINS_EXTRA[name] ? [null, null, /female|femme/.test(name + SKINS_EXTRA[name]) ? 'female' : 'male'] : name.split('_');
+  skins.push({ id: name, file: 'skins/' + name + '.jpg', age, origin, sex, label: SKINS_EXTRA[name], license: lic.license, author: lic.author, source: 'MakeHuman' });
+  credits.push({ kind: 'peau', id: name, label: SKINS_EXTRA[name] ?? name, ...lic });
 }
 
-fs.writeFileSync(path.join(OUT, 'assets.json'), JSON.stringify({ skins, eyes: proxies.eyes, eyeMaterials, eyebrows: proxies.eyebrows, eyelashes: proxies.eyelashes }, null, 1));
+fs.writeFileSync(path.join(OUT, 'assets.json'), JSON.stringify({ skins, eyes: proxies.eyes, eyeMaterials, eyebrows: proxies.eyebrows, eyelashes: proxies.eyelashes, clothes, hair }, null, 1));
+const byAuthor = {};
+for (const c of credits) (byAuthor[c.author || 'inconnu'] ||= []).push(c);
 fs.writeFileSync(path.join(OUT, 'CREDITS.md'), `# Crédits des données
 
-Toutes les données de ce dossier proviennent de **MakeHuman** (base hm08, cibles, squelettes, peaux, yeux, sourcils, cils),
-publiées sous licence **CC0 1.0** (domaine public) en septembre 2020 par Data Collection AB, Joel Palmius et Jonas Hauquier,
-et distribuées avec l'extension **MPFB** pour Blender (https://static.makehumancommunity.org/mpfb.html).
+Toutes les données de ce dossier proviennent de **MakeHuman** et de sa communauté, sous licence **CC0 1.0** (domaine public).
+Le maillage de base hm08, les cibles, les squelettes, les peaux de base, les yeux, sourcils, cils, vêtements et cheveux
+« système » ont été publiés en CC0 en septembre 2020 par Data Collection AB, Joel Palmius et Jonas Hauquier, et sont
+distribués avec l'extension **MPFB** pour Blender (https://static.makehumancommunity.org/mpfb.html). Les actifs
+communautaires (chapeaux, lunettes, matières alternatives, peaux supplémentaires) viennent des packs MPFB, dont l'index
+(\`packs/*.json\`) indique pour chacun la licence CC0 choisie par son auteur sur makehumancommunity.org.
 
-Elles ont été converties par \`tools/convert-mpfb.mjs\` (quantification des cibles, recompression des textures) ;
-le format est documenté dans \`src/core/pack.ts\`. Aucune donnée sous droit d'auteur n'est incluse.
+Elles ont été converties par \`tools/convert-mpfb.mjs\` (quantification des cibles, recompression des textures en JPEG/PNG,
+triangulation des proxys) ; le format est documenté dans \`src/core/pack.ts\`. Les cartes de normales et d'occlusion ne sont
+pas reprises. Aucune donnée sous droit d'auteur n'est incluse ; les actifs dont la licence n'est pas CC0 sont ignorés.
+
+## Actifs par auteur
+
+${Object.entries(byAuthor).sort(([a], [b]) => (a === 'MakeHuman' ? -1 : b === 'MakeHuman' ? 1 : a.localeCompare(b))).map(([author, list]) => `### ${author}\n\n` + list.map((c) => `- ${c.kind} \`${c.id}\` — ${c.label} (${c.license}${c.source ? `, ${c.source}` : ''})`).join('\n')).join('\n\n')}
 `);
-log('terminé →', OUT);
+log('terminé →', OUT, '·', clothes.length, 'vêtements/accessoires,', hair.length, 'cheveux,', skins.length, 'peaux');

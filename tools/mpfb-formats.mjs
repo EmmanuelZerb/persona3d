@@ -96,16 +96,37 @@ export function parseMhclo(text) {
       }
     } else if (mode === 'verts') {
       if (p[0] === 'delete_verts') { mode = 'delete'; continue; }
+      if (p[0] === 'material') { out.material = p.slice(1).join(' '); continue; } // certains fichiers placent la matière après « verts »
       if (p.length >= 9) {
         out.refs.push({ v: [+p[0], +p[1], +p[2]], w: [+p[3], +p[4], +p[5]], d: [+p[6], +p[7], +p[8]] });
       } else if (p.length === 1 && /^\d+$/.test(p[0])) {
         out.refs.push({ v: [+p[0], +p[0], +p[0]], w: [1, 0, 0], d: [0, 0, 0] });
       }
     } else if (mode === 'delete') {
-      for (const t of p) if (/^\d+$/.test(t)) out.deleteVerts.push(+t);
+      // "a - b" désigne la plage a..b inclusive ; les autres entiers sont isolés
+      for (let i = 0; i < p.length; i++) {
+        if (!/^\d+$/.test(p[i])) continue;
+        const a = +p[i];
+        if (p[i + 1] === '-' && /^\d+$/.test(p[i + 2] ?? '')) {
+          const b = +p[i + 2];
+          for (let v = a; v <= b; v++) out.deleteVerts.push(v);
+          i += 2;
+        } else out.deleteVerts.push(a);
+      }
     }
   }
+  out.deleteVerts = [...new Set(out.deleteVerts)].sort((a, b) => a - b);
   return out;
+}
+
+/** Métadonnées des packs communautaires MPFB (packs/*.json) : licence et auteur par identifiant d'actif. */
+export function readPackIndex(packsDir) {
+  const index = {};
+  for (const f of listFiles(packsDir, '.json')) {
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    for (const [id, v] of Object.entries(j)) index[id] = { license: v.license, author: v.author, source: v.source, type: v.type, description: v.description, pack: path.basename(f, '.json') };
+  }
+  return index;
 }
 
 /** .mhmat : paires clé / valeur. */

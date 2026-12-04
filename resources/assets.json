@@ -7,6 +7,7 @@
    "origin": "caucasian",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -16,6 +17,7 @@
    "origin": "caucasian",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -25,6 +27,7 @@
    "origin": "asian",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -34,6 +37,7 @@
    "origin": "asian",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -43,6 +47,7 @@
    "origin": "african",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -52,6 +57,7 @@
    "origin": "african",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -61,6 +67,7 @@
    "origin": "caucasian",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -70,6 +77,7 @@
    "origin": "caucasian",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -79,6 +87,7 @@
    "origin": "asian",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -88,6 +97,7 @@
    "origin": "asian",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -97,6 +107,7 @@
    "origin": "african",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -106,6 +117,7 @@
    "origin": "african",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -115,6 +127,7 @@
    "origin": "caucasian",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -124,6 +137,7 @@
    "origin": "caucasian",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -133,6 +147,7 @@
    "origin": "asian",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -142,6 +157,7 @@
    "origin": "asian",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -151,6 +167,7 @@
    "origin": "african",
    "sex": "male",
    "license": "CC0",
+   "author": "MakeHuman",
    "source": "MakeHuman"
   },
   {
@@ -160,6 +177,227 @@
    "origin": "african",
    "sex": "female",
    "license": "CC0",
+   "author": "MakeHuman",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_caucasian_female2",
+   "file": "skins/young_caucasian_female2.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · européenne 2",
+   "license": "CC0",
+   "author": "MakeHuman",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_caucasian_male2",
+   "file": "skins/young_caucasian_male2.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Jeune · européen 2",
+   "license": "CC0",
+   "author": "MakeHuman",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_caucasian_female_special_suit",
+   "file": "skins/young_caucasian_female_special_suit.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Combinaison peinte · femme",
+   "license": "CC0",
+   "author": "MakeHuman",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "young_caucasian_male_special_suit",
+   "file": "skins/young_caucasian_male_special_suit.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Combinaison peinte · homme",
+   "license": "CC0",
+   "author": "MakeHuman",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "onlytheghosts_young_eurasian_female",
+   "file": "skins/onlytheghosts_young_eurasian_female.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · eurasienne",
+   "license": "CC0",
+   "author": "OnlyTheGhosts",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "onlytheghosts_middle_aged_eurasian_female",
+   "file": "skins/onlytheghosts_middle_aged_eurasian_female.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Âge moyen · eurasienne",
+   "license": "CC0",
+   "author": "OnlyTheGhosts",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "onlytheghosts_old_eurasian_female",
+   "file": "skins/onlytheghosts_old_eurasian_female.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Âgée · eurasienne",
+   "license": "CC0",
+   "author": "OnlyTheGhosts",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "onlytheghosts_old_eurasian_male",
+   "file": "skins/onlytheghosts_old_eurasian_male.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Âgé · eurasien",
+   "license": "CC0",
+   "author": "OnlyTheGhosts",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_female_freckles",
+   "file": "skins/toigo_light_skin_female_freckles.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · claire, taches de rousseur · femme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_female_ginger",
+   "file": "skins/toigo_light_skin_female_ginger.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · rousse · femme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_female_bronze",
+   "file": "skins/toigo_light_skin_female_bronze.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · bronzée · femme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_with_natural_makeup",
+   "file": "skins/toigo_light_skin_with_natural_makeup.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · maquillage naturel · femme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_male_freckles",
+   "file": "skins/toigo_light_skin_male_freckles.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Jeune · claire, taches de rousseur · homme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_male_ginger",
+   "file": "skins/toigo_light_skin_male_ginger.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Jeune · roux · homme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "toigo_light_skin_male_bronze",
+   "file": "skins/toigo_light_skin_male_bronze.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Jeune · bronzé · homme",
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "darthfurby_caucasian_female",
+   "file": "skins/darthfurby_caucasian_female.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · européenne 3",
+   "license": "CC0",
+   "author": "darthfurby",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "callharvey3d_midtoned_female",
+   "file": "skins/callharvey3d_midtoned_female.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · médium · femme",
+   "license": "CC0",
+   "author": "callharvey3d",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "skalldyrssuppe_creamy_female",
+   "file": "skins/skalldyrssuppe_creamy_female.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · claire crème · femme",
+   "license": "CC0",
+   "author": "skalldyrssuppe",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "flower-angel_red_head_skin",
+   "file": "skins/flower-angel_red_head_skin.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "female",
+   "label": "Jeune · rousse 2 · femme",
+   "license": "CC0",
+   "author": "flower-angel",
+   "source": "MakeHuman"
+  },
+  {
+   "id": "mindfront_aksel_skin",
+   "file": "skins/mindfront_aksel_skin.jpg",
+   "age": null,
+   "origin": null,
+   "sex": "male",
+   "label": "Âge moyen · européen 2",
+   "license": "CC0",
+   "author": "Mindfront",
    "source": "MakeHuman"
   }
  ],
@@ -195,5 +433,1353 @@
   "eyelashes02",
   "eyelashes03",
   "eyelashes04"
+ ],
+ "clothes": [
+  {
+   "id": "aethelraed_unraed_cloche_hat",
+   "label": "Chapeau cloche",
+   "category": "hat",
+   "file": "proxies/aethelraed_unraed_cloche_hat.p3d.gz",
+   "texture": "textures/clothes_aethelraed_unraed_cloche_hat.png",
+   "alpha": true,
+   "thumb": "thumbs/aethelraed_unraed_cloche_hat.png",
+   "zDepth": 50,
+   "tags": [
+    "Female",
+    "Hats",
+    "Historical"
+   ],
+   "deleteCount": 273,
+   "vertexCount": 441,
+   "license": "CC0",
+   "author": "Aethelraed_Unraed",
+   "materials": []
+  },
+  {
+   "id": "culturalibre_doc_ock_glasses",
+   "label": "Lunettes rondes (Doc Ock)",
+   "category": "glasses",
+   "file": "proxies/culturalibre_doc_ock_glasses.p3d.gz",
+   "texture": "textures/clothes_culturalibre_doc_ock_glasses.png",
+   "alpha": true,
+   "thumb": "thumbs/culturalibre_doc_ock_glasses.png",
+   "zDepth": 50,
+   "tags": [],
+   "deleteCount": 0,
+   "vertexCount": 10114,
+   "license": "CC0",
+   "author": "culturalibre",
+   "materials": []
+  },
+  {
+   "id": "ews_3d_glasses",
+   "label": "Lunettes 3D",
+   "category": "glasses",
+   "file": "proxies/ews_3d_glasses.p3d.gz",
+   "texture": "textures/clothes_ews_3d_glasses.png",
+   "alpha": true,
+   "thumb": "thumbs/ews_3d_glasses.png",
+   "zDepth": 50,
+   "tags": [
+    "Glasses",
+    "Accessory"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 72,
+   "license": "CC0",
+   "author": "EWS",
+   "materials": []
+  },
+  {
+   "id": "fedora01",
+   "label": "Fedora",
+   "category": "hat",
+   "file": "proxies/fedora01.p3d.gz",
+   "texture": "textures/clothes_fedora01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/fedora01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Hats"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 634,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "fedora_cocked",
+   "label": "Fedora incliné",
+   "category": "hat",
+   "file": "proxies/fedora_cocked.p3d.gz",
+   "texture": "textures/clothes_fedora_cocked.jpg",
+   "alpha": false,
+   "thumb": "thumbs/fedora_cocked.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Hats"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 634,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "female_casualsuit01",
+   "label": "Tenue décontractée femme 1",
+   "category": "clothes",
+   "file": "proxies/female_casualsuit01.p3d.gz",
+   "texture": "textures/clothes_female_casualsuit01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/female_casualsuit01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Female",
+    "Casual"
+   ],
+   "deleteCount": 5372,
+   "vertexCount": 2197,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "female_casualsuit02",
+   "label": "Tenue décontractée femme 2",
+   "category": "clothes",
+   "file": "proxies/female_casualsuit02.p3d.gz",
+   "texture": "textures/clothes_female_casualsuit02.jpg",
+   "alpha": false,
+   "thumb": "thumbs/female_casualsuit02.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Female",
+    "Casual"
+   ],
+   "deleteCount": 2716,
+   "vertexCount": 2876,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "female_elegantsuit01",
+   "label": "Tailleur femme",
+   "category": "clothes",
+   "file": "proxies/female_elegantsuit01.p3d.gz",
+   "texture": "textures/clothes_female_elegantsuit01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/female_elegantsuit01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Female",
+    "Elegant"
+   ],
+   "deleteCount": 4136,
+   "vertexCount": 2205,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "female_sportsuit01",
+   "label": "Tenue de sport femme",
+   "category": "clothes",
+   "file": "proxies/female_sportsuit01.p3d.gz",
+   "texture": "textures/clothes_female_sportsuit01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/female_sportsuit01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Female",
+    "Sport"
+   ],
+   "deleteCount": 4678,
+   "vertexCount": 1797,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "frankyaye_glasses_library_male",
+   "label": "Lunettes de lecture",
+   "category": "glasses",
+   "file": "proxies/frankyaye_glasses_library_male.p3d.gz",
+   "texture": "textures/clothes_frankyaye_glasses_library_male.png",
+   "alpha": true,
+   "thumb": "thumbs/frankyaye_glasses_library_male.png",
+   "zDepth": 50,
+   "tags": [],
+   "deleteCount": 0,
+   "vertexCount": 816,
+   "license": "CC0",
+   "author": "frankyaye",
+   "materials": []
+  },
+  {
+   "id": "grinsegold_uncle_joshis_hat",
+   "label": "Chapeau de brousse",
+   "category": "hat",
+   "file": "proxies/grinsegold_uncle_joshis_hat.p3d.gz",
+   "texture": "textures/clothes_grinsegold_uncle_joshis_hat.png",
+   "alpha": true,
+   "thumb": "thumbs/grinsegold_uncle_joshis_hat.png",
+   "zDepth": 50,
+   "tags": [
+    "Hats"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 3588,
+   "license": "CC0",
+   "author": "grinsegold",
+   "materials": []
+  },
+  {
+   "id": "joepal_xmas_cap",
+   "label": "Bonnet de Noël",
+   "category": "hat",
+   "file": "proxies/joepal_xmas_cap.p3d.gz",
+   "texture": "textures/clothes_joepal_xmas_cap.png",
+   "alpha": true,
+   "thumb": "thumbs/joepal_xmas_cap.png",
+   "zDepth": 50,
+   "tags": [],
+   "deleteCount": 209,
+   "vertexCount": 1042,
+   "license": "CC0",
+   "author": "Joel Palmius",
+   "materials": []
+  },
+  {
+   "id": "jujube_newsboy_cap",
+   "label": "Casquette gavroche",
+   "category": "hat",
+   "file": "proxies/jujube_newsboy_cap.p3d.gz",
+   "texture": "textures/clothes_jujube_newsboy_cap.jpg",
+   "alpha": false,
+   "thumb": "thumbs/jujube_newsboy_cap.png",
+   "zDepth": 50,
+   "tags": [],
+   "deleteCount": 0,
+   "vertexCount": 517,
+   "license": "CC0",
+   "author": "jujube",
+   "materials": []
+  },
+  {
+   "id": "kwnet_at_optical_glasses",
+   "label": "Lunettes de vue",
+   "category": "glasses",
+   "file": "proxies/kwnet_at_optical_glasses.p3d.gz",
+   "texture": "textures/clothes_kwnet_at_optical_glasses.png",
+   "alpha": true,
+   "thumb": "thumbs/kwnet_at_optical_glasses.png",
+   "zDepth": 50,
+   "tags": [
+    "Glasses",
+    "Male",
+    "Accessory"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 3138,
+   "license": "CC0",
+   "author": "kwnet_at",
+   "materials": []
+  },
+  {
+   "id": "male_casualsuit01",
+   "label": "Tenue décontractée homme 1",
+   "category": "clothes",
+   "file": "proxies/male_casualsuit01.p3d.gz",
+   "texture": "textures/clothes_male_casualsuit01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_casualsuit01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Casual",
+    "Male"
+   ],
+   "deleteCount": 8430,
+   "vertexCount": 8426,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "toigo_male_casual_suit_01_khaki",
+     "label": "kaki",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_khaki.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_khaki.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_casual_suit_01_purple_shirt",
+     "label": "chemise violette",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_purple_shirt.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_purple_shirt.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_casual_suit_01_purple_shirt_with_black_jeans",
+     "label": "chemise violette, jean noir",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_purple_shirt_with_black_jeans.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_purple_shirt_with_black_jeans.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_casual_suit_01_red_shirt_with_black_jeans",
+     "label": "chemise rouge, jean noir",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_red_shirt_with_black_jeans.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_red_shirt_with_black_jeans.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_casual_suit_01_teal_shirt_with_black_jeans",
+     "label": "chemise bleu canard, jean noir",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_teal_shirt_with_black_jeans.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_teal_shirt_with_black_jeans.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_casual_suit_01_white_shirt",
+     "label": "chemise blanche",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_white_shirt.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_white_shirt.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_casual_suit_01_yellow_shirt",
+     "label": "chemise jaune",
+     "texture": "textures/clothes_male_casualsuit01__toigo_male_casual_suit_01_yellow_shirt.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_casual_suit_01_yellow_shirt.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "male_casualsuit02",
+   "label": "Tenue décontractée homme 2",
+   "category": "clothes",
+   "file": "proxies/male_casualsuit02.p3d.gz",
+   "texture": "textures/clothes_male_casualsuit02.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_casualsuit02.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Casual"
+   ],
+   "deleteCount": 6058,
+   "vertexCount": 2136,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "male_casualsuit03",
+   "label": "Tenue décontractée homme 3",
+   "category": "clothes",
+   "file": "proxies/male_casualsuit03.p3d.gz",
+   "texture": "textures/clothes_male_casualsuit03.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_casualsuit03.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Casual"
+   ],
+   "deleteCount": 6058,
+   "vertexCount": 2499,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "male_casualsuit04",
+   "label": "Tenue décontractée homme 4",
+   "category": "clothes",
+   "file": "proxies/male_casualsuit04.p3d.gz",
+   "texture": "textures/clothes_male_casualsuit04.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_casualsuit04.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Casual"
+   ],
+   "deleteCount": 5026,
+   "vertexCount": 1696,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "male_casualsuit05",
+   "label": "Tenue décontractée homme 5",
+   "category": "clothes",
+   "file": "proxies/male_casualsuit05.p3d.gz",
+   "texture": "textures/clothes_male_casualsuit05.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_casualsuit05.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Casual"
+   ],
+   "deleteCount": 6058,
+   "vertexCount": 3195,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "male_casualsuit06",
+   "label": "Tenue décontractée homme 6",
+   "category": "clothes",
+   "file": "proxies/male_casualsuit06.p3d.gz",
+   "texture": "textures/clothes_male_casualsuit06.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_casualsuit06.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Casual"
+   ],
+   "deleteCount": 5026,
+   "vertexCount": 3708,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "male_elegantsuit01",
+   "label": "Costume homme",
+   "category": "clothes",
+   "file": "proxies/male_elegantsuit01.p3d.gz",
+   "texture": "textures/clothes_male_elegantsuit01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_elegantsuit01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Elegant"
+   ],
+   "deleteCount": 6410,
+   "vertexCount": 7613,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "toigo_male_elegant_suit_blue_pinstripe_with_paisley_tie",
+     "label": "bleu rayé, cravate cachemire",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_blue_pinstripe_with_paisley_tie.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_blue_pinstripe_with_paisley_tie.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_blue_with_red_striped_tie",
+     "label": "bleu, cravate rayée rouge",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_blue_with_red_striped_tie.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_blue_with_red_striped_tie.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_brown",
+     "label": "marron",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_brown.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_brown.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_burgundy",
+     "label": "bordeaux",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_burgundy.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_burgundy.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_eggplant",
+     "label": "aubergine",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_eggplant.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_eggplant.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_gray",
+     "label": "gris",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_gray.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_gray.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_gray_pinstripe_with_paisley_tie",
+     "label": "gris rayé, cravate cachemire",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_gray_pinstripe_with_paisley_tie.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_gray_pinstripe_with_paisley_tie.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_olive",
+     "label": "olive",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_olive.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_olive.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_male_elegant_suit_teal",
+     "label": "bleu canard",
+     "texture": "textures/clothes_male_elegantsuit01__toigo_male_elegant_suit_teal.jpg",
+     "alphaFrom": null,
+     "thumb": "thumbs/toigo_male_elegant_suit_teal.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "male_worksuit01",
+   "label": "Bleu de travail",
+   "category": "clothes",
+   "file": "proxies/male_worksuit01.p3d.gz",
+   "texture": "textures/clothes_male_worksuit01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/male_worksuit01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™"
+   ],
+   "deleteCount": 2868,
+   "vertexCount": 3763,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "shoes01",
+   "label": "Chaussures 1",
+   "category": "shoes",
+   "file": "proxies/shoes01.p3d.gz",
+   "texture": "textures/clothes_shoes01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/shoes01.png",
+   "zDepth": 5,
+   "tags": [
+    "MakeHuman™",
+    "Shoes"
+   ],
+   "deleteCount": 3206,
+   "vertexCount": 1722,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "shoes02",
+   "label": "Chaussures 2",
+   "category": "shoes",
+   "file": "proxies/shoes02.p3d.gz",
+   "texture": "textures/clothes_shoes02.jpg",
+   "alpha": false,
+   "thumb": "thumbs/shoes02.png",
+   "zDepth": 5,
+   "tags": [
+    "MakeHuman™",
+    "Shoes"
+   ],
+   "deleteCount": 3206,
+   "vertexCount": 1594,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "shoes03",
+   "label": "Chaussures 3",
+   "category": "shoes",
+   "file": "proxies/shoes03.p3d.gz",
+   "texture": "textures/clothes_shoes03.jpg",
+   "alpha": false,
+   "thumb": "thumbs/shoes03.png",
+   "zDepth": 5,
+   "tags": [
+    "MakeHuman™",
+    "Shoes"
+   ],
+   "deleteCount": 3206,
+   "vertexCount": 2222,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "shoes04",
+   "label": "Chaussures 4",
+   "category": "shoes",
+   "file": "proxies/shoes04.p3d.gz",
+   "texture": "textures/clothes_shoes04.jpg",
+   "alpha": false,
+   "thumb": "thumbs/shoes04.png",
+   "zDepth": 5,
+   "tags": [
+    "MakeHuman™",
+    "Shoes"
+   ],
+   "deleteCount": 3206,
+   "vertexCount": 1722,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "shoes05",
+   "label": "Chaussures 5",
+   "category": "shoes",
+   "file": "proxies/shoes05.p3d.gz",
+   "texture": "textures/clothes_shoes05.jpg",
+   "alpha": false,
+   "thumb": "thumbs/shoes05.png",
+   "zDepth": 5,
+   "tags": [
+    "MakeHuman™",
+    "Shoes"
+   ],
+   "deleteCount": 3206,
+   "vertexCount": 1594,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "shoes06",
+   "label": "Chaussures 6",
+   "category": "shoes",
+   "file": "proxies/shoes06.p3d.gz",
+   "texture": "textures/clothes_shoes06.jpg",
+   "alpha": false,
+   "thumb": "thumbs/shoes06.png",
+   "zDepth": 5,
+   "tags": [
+    "MakeHuman™",
+    "Shoes"
+   ],
+   "deleteCount": 3206,
+   "vertexCount": 1594,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "spamrakuen_sagerfrogs_glasses_01",
+   "label": "Lunettes Sagerfrog 1",
+   "category": "glasses",
+   "file": "proxies/spamrakuen_sagerfrogs_glasses_01.p3d.gz",
+   "texture": "textures/clothes_spamrakuen_sagerfrogs_glasses_01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/spamrakuen_sagerfrogs_glasses_01.png",
+   "zDepth": 50,
+   "tags": [
+    "unisex",
+    "contemporary",
+    "glasses"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 660,
+   "license": "CC0",
+   "author": "spamrakuen",
+   "materials": []
+  },
+  {
+   "id": "spamrakuen_sagerfrogs_glasses_02",
+   "label": "Lunettes Sagerfrog 2",
+   "category": "glasses",
+   "file": "proxies/spamrakuen_sagerfrogs_glasses_02.p3d.gz",
+   "texture": "textures/clothes_spamrakuen_sagerfrogs_glasses_02.jpg",
+   "alpha": false,
+   "thumb": "thumbs/spamrakuen_sagerfrogs_glasses_02.png",
+   "zDepth": 50,
+   "tags": [
+    "unisex",
+    "contemporary",
+    "glasses"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 752,
+   "license": "CC0",
+   "author": "spamrakuen",
+   "materials": []
+  },
+  {
+   "id": "spamrakuen_sagerfrogs_glasses_03",
+   "label": "Lunettes Sagerfrog 3",
+   "category": "glasses",
+   "file": "proxies/spamrakuen_sagerfrogs_glasses_03.p3d.gz",
+   "texture": "textures/clothes_spamrakuen_sagerfrogs_glasses_03.jpg",
+   "alpha": false,
+   "thumb": "thumbs/spamrakuen_sagerfrogs_glasses_03.png",
+   "zDepth": 50,
+   "tags": [
+    "unisex",
+    "contemporary",
+    "glasses"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 1664,
+   "license": "CC0",
+   "author": "spamrakuen",
+   "materials": []
+  },
+  {
+   "id": "spamrakuen_sagerfrogs_glasses_04",
+   "label": "Lunettes Sagerfrog 4",
+   "category": "glasses",
+   "file": "proxies/spamrakuen_sagerfrogs_glasses_04.p3d.gz",
+   "texture": "textures/clothes_spamrakuen_sagerfrogs_glasses_04.jpg",
+   "alpha": false,
+   "thumb": "thumbs/spamrakuen_sagerfrogs_glasses_04.png",
+   "zDepth": 50,
+   "tags": [
+    "unisex",
+    "contemporary",
+    "glasses"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 890,
+   "license": "CC0",
+   "author": "spamrakuen",
+   "materials": []
+  },
+  {
+   "id": "spamrakuen_tbm_glasses_frames_01",
+   "label": "Montures fines",
+   "category": "glasses",
+   "file": "proxies/spamrakuen_tbm_glasses_frames_01.p3d.gz",
+   "texture": "textures/clothes_spamrakuen_tbm_glasses_frames_01.jpg",
+   "alpha": false,
+   "thumb": "thumbs/spamrakuen_tbm_glasses_frames_01.png",
+   "zDepth": 50,
+   "tags": [
+    "unisex",
+    "formal",
+    "contemporary",
+    "glasses"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 406,
+   "license": "CC0",
+   "author": "spamrakuen",
+   "materials": []
+  },
+  {
+   "id": "toigo_round_glasses_leopard",
+   "label": "Lunettes rondes léopard",
+   "category": "glasses",
+   "file": "proxies/toigo_round_glasses_leopard.p3d.gz",
+   "texture": "textures/clothes_toigo_round_glasses_leopard.png",
+   "alpha": true,
+   "thumb": "thumbs/toigo_round_glasses_leopard.png",
+   "zDepth": 69,
+   "tags": [
+    "glasses"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 4008,
+   "license": "CC0",
+   "author": "MargaretToigo",
+   "materials": []
+  }
+ ],
+ "hair": [
+  {
+   "id": "afro01",
+   "label": "Afro",
+   "category": "hair",
+   "file": "proxies/afro01.p3d.gz",
+   "texture": "textures/hair_afro01.png",
+   "alpha": true,
+   "thumb": "thumbs/afro01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Afro"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 2196,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "bob01",
+   "label": "Carré 1",
+   "category": "hair",
+   "file": "proxies/bob01.p3d.gz",
+   "texture": "textures/hair_bob01.png",
+   "alpha": true,
+   "thumb": "thumbs/bob01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Bob",
+    "Short",
+    "Female"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 5203,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "bob02",
+   "label": "Carré 2",
+   "category": "hair",
+   "file": "proxies/bob02.p3d.gz",
+   "texture": "textures/hair_bob02.png",
+   "alpha": true,
+   "thumb": "thumbs/bob02.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Short",
+    "Bob",
+    "Female"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 1653,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "braid01",
+   "label": "Tresse",
+   "category": "hair",
+   "file": "proxies/braid01.p3d.gz",
+   "texture": "textures/hair_braid01.png",
+   "alpha": true,
+   "thumb": "thumbs/braid01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Long",
+    "Female"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 4493,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "toigo_braid01_ash",
+     "label": "cendré",
+     "texture": "textures/hair_braid01__toigo_braid01_ash.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_ash.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_black",
+     "label": "noir",
+     "texture": "textures/hair_braid01__toigo_braid01_black.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_black.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_fuchsia",
+     "label": "fuchsia",
+     "texture": "textures/hair_braid01__toigo_braid01_fuchsia.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_fuchsia.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_ginger",
+     "label": "roux",
+     "texture": "textures/hair_braid01__toigo_braid01_ginger.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_ginger.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_golden",
+     "label": "doré",
+     "texture": "textures/hair_braid01__toigo_braid01_golden.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_golden.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_gray",
+     "label": "gris",
+     "texture": "textures/hair_braid01__toigo_braid01_gray.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_gray.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_red",
+     "label": "rouge",
+     "texture": "textures/hair_braid01__toigo_braid01_red.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_red.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_strawberry",
+     "label": "blond vénitien",
+     "texture": "textures/hair_braid01__toigo_braid01_strawberry.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_strawberry.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_teal",
+     "label": "bleu canard",
+     "texture": "textures/hair_braid01__toigo_braid01_teal.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_teal.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_braid01_violet",
+     "label": "violet",
+     "texture": "textures/hair_braid01__toigo_braid01_violet.jpg",
+     "alphaFrom": "textures/hair_braid01.png",
+     "thumb": "thumbs/toigo_braid01_violet.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "long01",
+   "label": "Longs",
+   "category": "hair",
+   "file": "proxies/long01.p3d.gz",
+   "texture": "textures/hair_long01.png",
+   "alpha": true,
+   "thumb": "thumbs/long01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Long",
+    "Female"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 3239,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "joepal_long_01_blond",
+     "label": "blond",
+     "texture": "textures/hair_long01__joepal_long_01_blond.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/joepal_long_01_blond.png",
+     "author": "Joel Palmius",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_ash",
+     "label": "cendré",
+     "texture": "textures/hair_long01__toigo_long_01_ash.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_ash.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_black",
+     "label": "noir",
+     "texture": "textures/hair_long01__toigo_long_01_black.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_black.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_fuchsia",
+     "label": "fuchsia",
+     "texture": "textures/hair_long01__toigo_long_01_fuchsia.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_fuchsia.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_ginger",
+     "label": "roux",
+     "texture": "textures/hair_long01__toigo_long_01_ginger.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_ginger.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_gray",
+     "label": "gris",
+     "texture": "textures/hair_long01__toigo_long_01_gray.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_gray.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_red",
+     "label": "rouge",
+     "texture": "textures/hair_long01__toigo_long_01_red.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_red.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_teal",
+     "label": "bleu canard",
+     "texture": "textures/hair_long01__toigo_long_01_teal.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_teal.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_long_01_violet",
+     "label": "violet",
+     "texture": "textures/hair_long01__toigo_long_01_violet.jpg",
+     "alphaFrom": "textures/hair_long01.png",
+     "thumb": "thumbs/toigo_long_01_violet.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "ponytail01",
+   "label": "Queue de cheval",
+   "category": "hair",
+   "file": "proxies/ponytail01.p3d.gz",
+   "texture": "textures/hair_ponytail01.png",
+   "alpha": true,
+   "thumb": "thumbs/ponytail01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Female",
+    "Long"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 3718,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "dariush086_ponytail01_black",
+     "label": "noir",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_black.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_black.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_brown",
+     "label": "châtain",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_brown.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_brown.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_gold",
+     "label": "doré",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_gold.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_gold.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_green",
+     "label": "vert",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_green.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_green.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_pink",
+     "label": "rose",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_pink.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_pink.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_platinum",
+     "label": "platine",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_platinum.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_platinum.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_red",
+     "label": "rouge",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_red.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_red.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "dariush086_ponytail01_violet",
+     "label": "violet",
+     "texture": "textures/hair_ponytail01__dariush086_ponytail01_violet.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/dariush086_ponytail01_violet.png",
+     "author": "dariush086",
+     "license": "CC0"
+    },
+    {
+     "id": "mtknife_ponytail01_deep_red",
+     "label": "rouge profond",
+     "texture": "textures/hair_ponytail01__mtknife_ponytail01_deep_red.jpg",
+     "alphaFrom": "textures/hair_ponytail01.png",
+     "thumb": "thumbs/mtknife_ponytail01_deep_red.png",
+     "author": "MTKnife",
+     "license": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "short01",
+   "label": "Courts 1",
+   "category": "hair",
+   "file": "proxies/short01.p3d.gz",
+   "texture": "textures/hair_short01.png",
+   "alpha": true,
+   "thumb": "thumbs/short01.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Short"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 2984,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "short02",
+   "label": "Courts 2",
+   "category": "hair",
+   "file": "proxies/short02.p3d.gz",
+   "texture": "textures/hair_short02.png",
+   "alpha": true,
+   "thumb": "thumbs/short02.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Short",
+    "Male"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 1755,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "bogdan666_short_02_brown",
+     "label": "châtain",
+     "texture": "textures/hair_short02__bogdan666_short_02_brown.jpg",
+     "alphaFrom": "textures/hair_short02.png",
+     "thumb": "thumbs/bogdan666_short_02_brown.png",
+     "author": "bogdan666",
+     "license": "CC0"
+    },
+    {
+     "id": "bogdan666_short_02_gray",
+     "label": "gris",
+     "texture": "textures/hair_short02__bogdan666_short_02_gray.jpg",
+     "alphaFrom": "textures/hair_short02.png",
+     "thumb": "thumbs/bogdan666_short_02_gray.png",
+     "author": "bogdan666",
+     "license": "CC0"
+    },
+    {
+     "id": "bogdan666_short_02_red",
+     "label": "rouge",
+     "texture": "textures/hair_short02__bogdan666_short_02_red.jpg",
+     "alphaFrom": "textures/hair_short02.png",
+     "thumb": "thumbs/bogdan666_short_02_red.png",
+     "author": "bogdan666",
+     "license": "CC0"
+    },
+    {
+     "id": "culturalibre_short_02_green",
+     "label": "vert",
+     "texture": "textures/hair_short02__culturalibre_short_02_green.jpg",
+     "alphaFrom": "textures/hair_short02.png",
+     "thumb": "thumbs/culturalibre_short_02_green.png",
+     "author": "culturalibre",
+     "license": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "short03",
+   "label": "Courts 3",
+   "category": "hair",
+   "file": "proxies/short03.p3d.gz",
+   "texture": "textures/hair_short03.png",
+   "alpha": true,
+   "thumb": "thumbs/short03.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Short",
+    "Female"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 1011,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": []
+  },
+  {
+   "id": "short04",
+   "label": "Courts 4",
+   "category": "hair",
+   "file": "proxies/short04.p3d.gz",
+   "texture": "textures/hair_short04.png",
+   "alpha": true,
+   "thumb": "thumbs/short04.png",
+   "zDepth": 50,
+   "tags": [
+    "MakeHuman™",
+    "Male",
+    "Short"
+   ],
+   "deleteCount": 0,
+   "vertexCount": 865,
+   "license": "CC0",
+   "author": "MakeHuman",
+   "materials": [
+    {
+     "id": "toigo_short_04_auburn",
+     "label": "auburn",
+     "texture": "textures/hair_short04__toigo_short_04_auburn.jpg",
+     "alphaFrom": "textures/hair_short04.png",
+     "thumb": "thumbs/toigo_short_04_auburn.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_short_04_blonde",
+     "label": "blond",
+     "texture": "textures/hair_short04__toigo_short_04_blonde.jpg",
+     "alphaFrom": "textures/hair_short04.png",
+     "thumb": "thumbs/toigo_short_04_blonde.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_short_04_blue",
+     "label": "bleu",
+     "texture": "textures/hair_short04__toigo_short_04_blue.jpg",
+     "alphaFrom": "textures/hair_short04.png",
+     "thumb": "thumbs/toigo_short_04_blue.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_short_04_brown",
+     "label": "châtain",
+     "texture": "textures/hair_short04__toigo_short_04_brown.jpg",
+     "alphaFrom": "textures/hair_short04.png",
+     "thumb": "thumbs/toigo_short_04_brown.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_short_04_ginger",
+     "label": "roux",
+     "texture": "textures/hair_short04__toigo_short_04_ginger.jpg",
+     "alphaFrom": "textures/hair_short04.png",
+     "thumb": "thumbs/toigo_short_04_ginger.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    },
+    {
+     "id": "toigo_short_04_gray",
+     "label": "gris",
+     "texture": "textures/hair_short04__toigo_short_04_gray.jpg",
+     "alphaFrom": "textures/hair_short04.png",
+     "thumb": "thumbs/toigo_short_04_gray.png",
+     "author": "MargaretToigo",
+     "license": "CC0"
+    }
+   ]
+  }
  ]
 }
