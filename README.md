@@ -2,7 +2,8 @@
 
 Créateur de personnages 3D de bureau, pensé pour des débutants : un corps paramétrique complet
 (MakeHuman, domaine public), un visage reconstruit **à partir de deux photos** par un algorithme
-classique — **sans IA, sans réseau, sans service externe** — et un export glTF riggé qui s’ouvre
+classique — **sans IA, sans réseau, sans service externe** —, une **tenue** (vêtements, chaussures,
+chapeaux, lunettes, coiffures, tous recolorables en direct) et un export glTF riggé qui s’ouvre
 tel quel dans Blender, Unity, Three.js ou Mixamo.
 
 Les photos ne quittent jamais la machine : l’application bloque toute requête réseau au démarrage,
@@ -47,6 +48,37 @@ Pour une version empaquetée : `npm run build` puis `npx electron out/main/index
 
 > Les photos de ces captures sont des rendus de personnages MakeHuman (voir `tools/render-test-faces.py`) :
 > aucune vraie personne n’apparaît dans ce dépôt. Toutes les captures sont produites par le test de bout en bout.
+
+## Ce que fait la v2
+
+| Étape | Ce qui se passe à l’écran |
+| --- | --- |
+| **Tenue** | Une section « Tenue » avec des vignettes par catégorie : 12 vêtements (tenues décontractées, costume, tailleur, sport, bleu de travail), 6 paires de chaussures, 6 chapeaux, 10 paires de lunettes, 10 coiffures. Un clic habille, un second déshabille ; les vêtements s’empilent, les chaussures, chapeaux, lunettes et cheveux se remplacent. Chaque élément suit le corps quand les curseurs changent (attache MakeHuman `.mhclo` : trois sommets de référence et un décalage mis à l’échelle). |
+| **Corps masqué** | Les sommets du corps couverts par un vêtement (`delete_verts` du `.mhclo`) ne sont plus dessinés : pas de peau qui traverse le tissu. Le bilan affiche le nombre de sommets masqués. L’ordre de rendu suit le `z_depth` MakeHuman. |
+| **Matières** | 16 matières alternatives CC0 pour le costume et la tenue décontractée 1 (kaki, chemise rouge…), 38 pour les coiffures (noir, roux, platine, violet…), choisies dans une liste à côté de l’élément porté. |
+| **Recoloration** | Pour chaque élément porté : teinte (−180° à 180°), saturation et luminosité, appliquées à la texture en direct pendant le glisser (version réduite) puis en pleine résolution au relâcher ; une option « couleur dominante seulement » limite l’effet à la zone de la teinte principale (masque par proximité de teinte, bord adouci) : on change la couleur d’une chemise sans toucher au jean. Calcul pur dans `src/core/recolor.ts`, testé sur des tableaux de pixels. |
+| **Peaux** | 20 peaux CC0 de plus (38 en tout) : variantes eurasiennes, rousses, taches de rousseur, bronzées, combinaisons peintes… |
+| **Export** | Les vêtements, chaussures, chapeaux, lunettes et cheveux partent dans le `.glb` : un nœud par élément, lié au même squelette avec les poids de peau hérités du corps (poids du sommet de référence le plus fort de chaque sommet du vêtement), textures recolorées intégrées, faces du corps masquées retirées. Dans Blender, chaque pièce est un objet séparé avec son modificateur Armature. |
+
+| Tenue : vêtement, chaussures, coiffure, lunettes | Matière alternative (cheveux roux) et recoloration du vêtement |
+| --- | --- |
+| ![Tenue](docs/captures/08-tenue.png) | ![Recoloration](docs/captures/09-recoloration.png) |
+
+| Le `.glb` habillé, réouvert dans Blender (tenue et cheveux skinnés) |
+| --- |
+| ![Blender tenue](docs/captures/10-blender-tenue.png) |
+
+### Limites connues de la v2
+
+- Les vêtements sont des maillages MakeHuman attachés au corps : sur des morphologies extrêmes (très forte
+  corpulence, muscles au maximum), le corps peut ressortir aux bords des manches ou du col. Le masquage
+  `delete_verts` règle l’essentiel, pas tout.
+- Les coiffures sont des cartes à alpha dessinées par découpe (test d’alpha et *alpha-to-coverage*), sans tri
+  de transparence : les mèches ont un bord net plutôt qu’un dégradé.
+- Les cartes de normales et d’occlusion des packs ne sont pas reprises (poids du dépôt) ; les matières sont
+  réduites à leur texture de couleur.
+- La recoloration par « couleur dominante » dépend de la texture : sur une texture déjà grise, aucune zone n’est
+  trouvée et rien ne change (c’est indiqué par un réglage sans effet, pas par une erreur).
 
 ## Comment marche l’ajustement (sans IA)
 
@@ -99,10 +131,14 @@ pixels, les curseurs modifiés, la texture produite.
 ## Données et licences
 
 - **Code** : MIT (voir `LICENSE`).
-- **MakeHuman** (maillage hm08, 1258 cibles de morphologie, squelettes, peaux, yeux, sourcils, cils) :
-  CC0 1.0, publiées par Data Collection AB, Joel Palmius et Jonas Hauquier, distribuées avec
-  l’extension [MPFB](https://static.makehumancommunity.org/mpfb.html) pour Blender. Converties
-  par `tools/convert-mpfb.mjs` en ressources compactes (`resources/`, voir `resources/CREDITS.md`).
+- **MakeHuman** (maillage hm08, 1258 cibles de morphologie, squelettes, peaux, yeux, sourcils, cils,
+  vêtements, chaussures, chapeaux, coiffures « système ») : CC0 1.0, publiées par Data Collection AB,
+  Joel Palmius et Jonas Hauquier, distribuées avec l’extension [MPFB](https://static.makehumancommunity.org/mpfb.html)
+  pour Blender. Converties par `tools/convert-mpfb.mjs` en ressources compactes (`resources/`, voir `resources/CREDITS.md`).
+- **Communauté MakeHuman** (lunettes, chapeaux, matières alternatives, peaux supplémentaires) : CC0 1.0,
+  licence déclarée par chaque auteur sur makehumancommunity.org et lue dans l’index des packs MPFB
+  (`packs/*.json`) ; les auteurs sont listés dans `resources/CREDITS.md`. Les actifs sous une autre licence
+  sont ignorés par la conversion.
 - **clmtrackr** (détection des repères de face) : MIT, Audun Mathias Øygard. **three.js** : MIT.
   **Electron, Vite, electron-vite, Vitest, Playwright** : MIT.
 - Aucun actif sous droit d’auteur n’est embarqué ; les visages de test sont synthétiques.
@@ -118,24 +154,31 @@ npm run e2e        # construit l’app et joue le parcours complet dans Electron
 
 Le parcours de bout en bout ouvre l’application, règle des curseurs, charge les deux photos de test
 (`tests/fixtures/synth_*.png`), détecte, ajuste, projette, exporte `tests/e2e/output/personnage.glb`
-et vérifie sa structure. `tools/check-glb-blender.py` ouvre ensuite ce fichier dans Blender et
-rend `docs/captures/07-blender.png` (squelette + texture).
+et vérifie sa structure ; puis il habille le personnage (vêtement, chaussures, coiffure, lunettes),
+change une matière, recolore, exporte `tests/e2e/output/personnage-tenue.glb` et vérifie que chaque
+élément est un nœud skinné. `tools/check-glb-blender.py` ouvre ensuite ces fichiers dans Blender et rend
+`docs/captures/07-blender.png` et `docs/captures/10-blender-tenue.png` (squelette + textures) :
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --python tools/check-glb-blender.py -- tests/e2e/output/personnage-tenue.glb docs/captures/10-blender-tenue.png
+```
 
 ### Architecture
 
 ```
 src/core/      calcul pur, testé (vitest) : pack.ts (conteneur binaire), basemesh.ts, targets.ts,
-               macro.ts, sliders.ts, human.ts, rig.ts, proxy.ts, linalg.ts, facefit.ts, profile.ts,
-               texture.ts, gltf.ts, landmarks.ts
-src/renderer/  interface (DOM + three.js) : viewer.ts, ui/sliders.ts, ui/photo.ts, detect.ts, main.ts
+               macro.ts, sliders.ts, human.ts, rig.ts, proxy.ts (attache .mhclo, poids de peau hérités),
+               outfit.ts (empilement, masque delete_verts), recolor.ts (HSL, zone de teinte), linalg.ts,
+               facefit.ts, profile.ts, texture.ts, gltf.ts, landmarks.ts
+src/renderer/  interface (DOM + three.js) : viewer.ts, ui/sliders.ts, ui/outfit.ts, ui/photo.ts, detect.ts, main.ts
 src/main/      processus Electron (fenêtre, fichiers, blocage réseau) ; src/preload/ pont IPC
 tools/         conversion des données MPFB, dérivation des repères, rendu des visages de test, contrôle Blender
-resources/     données CC0 converties (≈ 45 Mo)
+resources/     données CC0 converties (≈ 95 Mo : 23 Mo de cibles, 26 Mo de peaux, 30 Mo de textures de tenue)
 ```
 
 ## Feuille de route
 
-- **v1** (ce dépôt) : corps paramétrique, visage photo, export glTF riggé.
-- **v2** : vêtements, cheveux, peaux supplémentaires, accessoires, recoloration.
+- **v1** : corps paramétrique, visage photo, export glTF riggé.
+- **v2** (ce dépôt) : vêtements, cheveux, peaux supplémentaires, accessoires, recoloration.
 - **v3** : pose à la souris, bibliothèque de poses (assis, debout, marche), import d’animations.
 - **v4** : sculpture à la brosse.

@@ -97,6 +97,7 @@ describe('export glTF', () => {
     const glb = buildGlb({
       name: 'test', bones, groundY,
       skinned: [{ name: 'Corps', positions, normals, uv, indices: rm.triangles, joints, weights, material: 0 }],
+      skinnedNodes: [{ name: 'Chaussures', positions: new Float32Array([0, 0.1, 0.1, 0.01, 0.1, 0.1, 0, 0.11, 0.1]), normals: new Float32Array(9), uv: new Float32Array(6), indices: Uint32Array.from([0, 1, 2]), joints: new Uint16Array(12), weights: Float32Array.from([1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]), material: 1 }],
       attached: [{ primitive: { name: 'eyes', positions: new Float32Array([0, 1.6, 0.1, 0.01, 1.6, 0.1, 0, 1.61, 0.1]), normals: new Float32Array(9), uv: new Float32Array(6), indices: Uint32Array.from([0, 1, 2]), material: 1 }, bone: findBone(bones, 'head') }],
       materials: [{ name: 'Peau', texture: { data: new Uint8Array([0x89, 0x50, 0x4e, 0x47]), mimeType: 'image/png', name: 'peau.png' } }, { name: 'eyes', baseColor: [1, 1, 1, 1], alphaMode: 'BLEND', doubleSided: true }]
     });
@@ -105,10 +106,13 @@ describe('export glTF', () => {
     expect(json.skins[0].joints.length).toBe(53);
     expect(json.nodes.find((x) => x.name === 'head')).toBeTruthy();
     expect(json.nodes.find((x) => x.name === 'Personnage')).toBeTruthy();
-    expect(json.meshes.length).toBe(2);
+    expect(json.meshes.length).toBe(3);
     expect(json.materials.length).toBe(2);
     expect(json.images.length).toBe(1);
-    expect(json.scenes[0].nodes.length).toBeGreaterThanOrEqual(2);
+    expect(json.scenes[0].nodes.length).toBeGreaterThanOrEqual(3);
+    const shoesNode = json.nodes.find((x) => x.name === 'Chaussures') as { skin?: number; mesh?: number } | undefined;
+    expect(shoesNode?.skin).toBe(0);
+    expect(json.scenes[0].nodes).toContain(json.nodes.indexOf(shoesNode as never));
     const pos = json.accessors.find((a) => a.min && a.min.length === 3)!;
     expect(pos.min![1]).toBeGreaterThan(-0.05); // pieds au sol
     expect(pos.max![1]).toBeGreaterThan(1.4); expect(pos.max![1]).toBeLessThan(2.2);

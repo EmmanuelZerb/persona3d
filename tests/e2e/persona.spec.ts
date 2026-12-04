@@ -1,5 +1,6 @@
 // Parcours de bout en bout (Electron réel) : ouvrir, régler des curseurs, charger les deux photos de test
-// synthétiques (MakeHuman CC0, aucune vraie personne), détecter, ajuster, projeter, exporter un .glb valide.
+// synthétiques (MakeHuman CC0, aucune vraie personne), détecter, ajuster, projeter, exporter un .glb valide,
+// puis habiller (vêtements, chaussures, coiffure, lunettes), recolorer et exporter la tenue skinnée.
 import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -43,7 +44,7 @@ async function loadPhoto(kind: 'front' | 'profile', file: string): Promise<void>
   }, { kind, b64, file });
 }
 
-test('parcours complet : curseurs, photos, ajustement, texture, export', async () => {
+test('parcours complet : curseurs, photos, ajustement, texture, export, tenue, recoloration', async () => {
   await capture(resolve(SHOTS, '01-ouverture.png'));
   const height0 = await page.locator('#height-readout').textContent();
 
@@ -139,7 +140,65 @@ test('parcours complet : curseurs, photos, ajustement, texture, export', async (
   expect(json.accessors.some((a: { max?: number[] }) => a.max && a.max[1] > 1.5 && a.max[1] < 2.2)).toBe(true);
   writeFileSync(resolve(OUT, 'export-info.json'), JSON.stringify({ size, nodes: json.nodes.length, meshes: json.meshes.length }, null, 1));
 
-  // --- performance : la vue 3D tourne à un rythme fluide
+  // --- tenue : vêtements, chaussures, coiffure, lunettes (la coiffure et les chaussures sont exclusives)
+  const wear = async (category: string, id: string): Promise<void> => {
+    await page.locator(`#outfit-tabs button[data-category="${category}"]`).click();
+    await page.locator(`#outfit-grid .thumb[data-id="${id}"]`).click();
+    await page.evaluate(() => window.p3d.outfitReady());
+  };
+  await wear('clothes', 'male_casualsuit02');
+  await wear('shoes', 'shoes01');
+  await wear('shoes', 'shoes03'); // remplace shoes01
+  await wear('hair', 'short02');
+  await wear('glasses', 'kwnet_at_optical_glasses');
+  await expect(page.locator('#outfit-report')).toContainText('4 éléments');
+  const maskedTxt = await page.locator('#outfit-report').textContent();
+  expect(parseInt(maskedTxt!.match(/(\d+) sommets du corps masqués/)![1], 10)).toBeGreaterThan(5000);
+  expect(await page.locator('#outfit-grid .thumb.worn').count()).toBe(4);
+  expect(await page.evaluate(() => window.p3d.human.outfit.items.map((i) => i.id))).toEqual(['male_casualsuit02', 'shoes03', 'short02', 'kwnet_at_optical_glasses']);
+  await page.locator('#view-tools [data-frame="body"]').click();
+  await page.waitForTimeout(300);
+  await capture(resolve(SHOTS, '08-tenue.png'));
+
+  // --- matière alternative puis recoloration en direct (teinte, zone dominante)
+  await page.locator('.worn-item[data-id="short02"] select.mat').selectOption('bogdan666_short_02_red');
+  await page.evaluate(() => window.p3d.outfitReady());
+  await page.locator('.worn-item[data-id="male_casualsuit02"] .color-toggle').click();
+  const hue = page.locator('.worn-item[data-id="male_casualsuit02"] input.hue');
+  await hue.evaluate((el) => { (el as HTMLInputElement).value = '150'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.locator('.worn-item[data-id="male_casualsuit02"] input[data-key="lightness"]').evaluate((el) => { (el as HTMLInputElement).value = '-0.2'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.p3d.human.outfit.items[0].color?.hue)).toBe(150);
+  expect(await page.evaluate(() => window.p3d.viewer.proxyTextureKind('outfit:male_casualsuit02'))).toBe('CANVAS');
+  await page.locator('#view-tools [data-frame="face"]').click();
+  await page.waitForTimeout(300);
+  await capture(resolve(SHOTS, '09-recoloration.png'));
+  await page.locator('#view-tools [data-frame="body"]').click();
+
+  // --- export avec la tenue : un nœud skinné par élément, textures intégrées
+  const glbPath2 = resolve(OUT, 'personnage-tenue.glb');
+  const size2 = await page.evaluate(async (glbPath) => {
+    const glb = await window.p3d.exportGlb({ rig: 'game_engine', texSize: 1024, proxies: true, outfit: true });
+    await window.persona3d.writeFile(glbPath, glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength) as ArrayBuffer);
+    return glb.byteLength;
+  }, glbPath2);
+  expect(size2).toBeGreaterThan(size);
+  const glb2 = readFileSync(glbPath2);
+  const json2 = JSON.parse(glb2.subarray(20, 20 + glb2.readUInt32LE(12)).toString('utf8'));
+  expect(json2.meshes.length).toBe(8); // corps + yeux + sourcils + cils + 4 éléments de tenue
+  expect(json2.nodes.filter((n: { skin?: number }) => n.skin === 0).length).toBe(5);
+  expect(json2.images.length).toBe(8);
+  const bodyMesh = json2.meshes.find((m: { name: string }) => m.name === 'Corps');
+  const bodyIdx = json2.accessors[bodyMesh.primitives[0].indices].count;
+  const bodyIdx1 = json.accessors[json.meshes.find((m: { name: string }) => m.name === 'Corps').primitives[0].indices].count;
+  expect(bodyIdx).toBeLessThan(bodyIdx1); // faces du corps masquées sous les vêtements
+
+  // --- retrait d'un élément
+  await page.locator('.worn-item[data-id="kwnet_at_optical_glasses"] .remove').click();
+  await page.evaluate(() => window.p3d.outfitReady());
+  await expect(page.locator('#outfit-report')).toContainText('3 éléments');
+
+  // --- performance : la vue 3D (habillée) tourne à un rythme fluide
   await page.waitForTimeout(1500);
   const fps = await page.locator('#fps').textContent();
   expect(parseInt(fps!, 10)).toBeGreaterThan(30);
@@ -147,6 +206,6 @@ test('parcours complet : curseurs, photos, ajustement, texture, export', async (
 
 declare global {
   interface Window {
-    p3d: { viewer: { snapshot(): string }; front: { state: { points: Float64Array | null; auto: boolean[] }; loadBuffer(b: ArrayBuffer, n: string): Promise<void>; draw(): void }; profile: { state: { points: Float64Array | null }; loadBuffer(b: ArrayBuffer, n: string): Promise<void> }; res: { mesh: { meta: { landmarks: { frontal: { v: number[]; w: number[] }[] } } } }; refresh(): void; exportGlb(o: { rig: string; texSize: number; proxies: boolean }): Promise<Uint8Array> };
+    p3d: { viewer: { snapshot(): string; proxyTextureKind(id: string): string | null }; front: { state: { points: Float64Array | null; auto: boolean[] }; loadBuffer(b: ArrayBuffer, n: string): Promise<void>; draw(): void }; profile: { state: { points: Float64Array | null }; loadBuffer(b: ArrayBuffer, n: string): Promise<void> }; res: { mesh: { meta: { landmarks: { frontal: { v: number[]; w: number[] }[] } } } }; human: { outfit: { items: { id: string; color?: { hue: number } | null }[] } }; refresh(): void; outfitReady(): Promise<void>; exportGlb(o: { rig: string; texSize: number; proxies: boolean; outfit?: boolean }): Promise<Uint8Array> };
   }
 }
